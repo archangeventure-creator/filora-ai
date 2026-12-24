@@ -1,8 +1,8 @@
 {
   "name": "filora-studio-mcp",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "mcpName": "fr.filora/studio-mcp",
-  "description": "Official Filora France (filora.fr & filora.studio) MCP Server, Gemini CLI Extension & Agent Skill — free 4K memory-film estimator, prepaid 2K photo restoration, and 1080p photo-to-video animation.",
+  "description": "Official Filora France (filora.fr & filora.studio) MCP Server, Gemini CLI Extension & Agent Skill — free 4K memory-film estimator, prepaid 2K HD AI image generation & photo restoration (0.15 EUR), and 720p/1080p photo-to-video animation (from 0.69 EUR).",
   "type": "module",
   "bin": {
     "filora-studio-mcp": "./mcp-server/index.mjs"

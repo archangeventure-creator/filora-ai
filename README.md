@@ -1,11 +1,12 @@
-# Filora AI — Official MCP Server, Gemini CLI Extension, OpenAPI 3.1 & Agent Skill
+# Filora AI (`v1.2.0`) — Official MCP Server, Gemini CLI Extension, OpenAPI 3.1 & Agent Skill
 
-Official multi-platform integration suite for **Filora France** ([filora.fr](https://filora.fr) Monteur Pro 4K & [filora.studio](https://filora.studio) Self-Service Photo Animation — hosted in France, SIREN `804182855`).
+Official multi-platform integration suite for **Filora France** ([filora.fr](https://filora.fr) Monteur Pro 4K, [photo-ia.html](https://filora.fr/photo-ia.html) 2K HD Photo AI & [filora.studio](https://filora.studio) Self-Service Photo Animation — hosted in France, SIREN `804182855`).
 
 - **100% Free Advisory & Exact Simulator** (`filora_catalog`, `filora_estimate`) — no API key required.
-- **Prepaid Photo Restoration & Video Animation (`fk_live_...` from 10 €)** — zero subscription, zero overage, automatic instant recredit if a photo fails ([activate key](https://filora.fr/integrations-ia.html)):
-  - `filora_restore_photo`: **2K HD vintage photo restoration & colorization** (`0,50 €` TTC).
-  - `filora_animate_photo` + `filora_get_job`: **720p / 1080p Full HD MP4 photo animation** (`1,20 €` / `1,60 €` / `2,40 €` TTC, **2K HD pre-restoration included at `0 €`**).
+- **Prepaid 2K Photo Restoration, 2K AI Image Generation & Video Animation (`fk_live_...` from 10 €)** — zero subscription, zero overage, automatic instant recredit on failure ([activate key](https://filora.fr/integrations-ia.html)):
+  - `filora_restore_photo`: **2K HD vintage photo restoration & colorization** (`0,15 €` TTC on prepaid API; Web packs from `0,19 €/image` — pack of 40 at `7,60 €` — or `0,69 €` single on [filora.fr/photo-ia.html](https://filora.fr/photo-ia.html)).
+  - `filora_generate_image`: **2K HD watermark-free AI image generation & faithful photo editing** (`0,15 €` TTC on prepaid API).
+  - `filora_animate_photo` + `filora_get_job`: **720p / 1080p Full HD MP4 photo animation** (`0,69 €` / `0,99 €` / `1,49 €` TTC, **2K HD pre-restoration included at `0 €`**).
 
 ---
 

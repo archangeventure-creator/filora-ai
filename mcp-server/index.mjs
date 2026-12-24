@@ -10,8 +10,8 @@ import readline from 'node:readline';
 const API_BASE = 'https://filora.fr/api/partner-v1.php';
 const SERVER_INFO = {
   name: 'filora-studio-mcp',
-  title: 'Filora — Film Souvenir 4K & Animation Photo HD (France)',
-  version: '1.1.0',
+  title: 'Filora — Film Souvenir 4K, Photo IA HD 2K & Animation Photo HD (France)',
+  version: '1.2.0',
 };
 const SUPPORTED_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05'];
 
@@ -38,7 +38,7 @@ const TOOLS = [
   {
     name: 'filora_catalog',
     title: 'Catalogue & Tarifs Officiels Filora',
-    description: 'Get official Filora Monteur Pro (99/149/229 EUR 4K human-edited memory films) and Filora Studio (12/16/24 EUR per 10 photos) offers and prepaid API rates. Free, no API key required.',
+    description: 'Get official Filora Monteur Pro (99/149/229 EUR 4K human-edited memory films), Filora Studio (6.90/9.90/14.90 EUR per 10 photos), Photo IA HD 2K (0.19 to 0.69 EUR/image) offers and prepaid API rates (from 0.15 EUR). Free, no API key required.',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
@@ -71,7 +71,7 @@ const TOOLS = [
   {
     name: 'filora_restore_photo',
     title: 'Restaurer & Coloriser une Photo en HD 2K',
-    description: 'Restore and optionally colorize an old, faded, or black-and-white photo in 2K HD (costs 0.50 EUR from prepaid FILORA_API_KEY; auto-refunded on failure).',
+    description: 'Restore and optionally colorize an old, faded, or black-and-white photo in 2K HD (costs 0.15 EUR from prepaid FILORA_API_KEY; auto-refunded on failure).',
     inputSchema: {
       type: 'object',
       properties: {
@@ -86,9 +86,27 @@ const TOOLS = [
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true },
   },
   {
+    name: 'filora_generate_image',
+    title: 'Générer ou Retoucher une Image IA en HD 2K',
+    description: 'Generate a watermark-free 2K HD AI image from a prompt, or edit/transform a reference photo while preserving real facial features (costs 0.15 EUR from prepaid FILORA_API_KEY; auto-refunded on failure).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        prompt: { type: 'string', description: 'Detailed prompt describing the 2K HD image to generate or photo edit to apply' },
+        aspect_ratio: { type: 'string', enum: ['16:9', '9:16', '4:3', '3:4', '1:1'], description: 'Output aspect ratio (default 16:9)' },
+        image_url: { type: 'string', description: 'Optional public HTTPS URL of a reference photo to edit/transform' },
+        idempotency_key: { type: 'string', description: 'Optional unique token to prevent duplicate debit' },
+        api_key: API_KEY_PROP,
+      },
+      required: ['prompt'],
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true },
+  },
+  {
     name: 'filora_animate_photo',
     title: 'Animer une Photo en Vidéo Cinéma MP4 (720p / 1080p)',
-    description: 'Animate a photo into a cinema MP4 video clip without watermark (720p_5s: 1.20 EUR, 1080p_5s: 1.60 EUR, 1080p_8s: 2.40 EUR; optional 2K HD pre-restoration included at 0 EUR). Returns job_id to poll with filora_get_job.',
+    description: 'Animate a photo into a cinema MP4 video clip without watermark (720p_5s: 0.69 EUR, 1080p_5s: 0.99 EUR, 1080p_8s: 1.49 EUR; optional 2K HD pre-restoration included at 0 EUR). Returns job_id to poll with filora_get_job.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -127,7 +145,7 @@ async function callFiloraApi(action, { method = 'GET', query = '', body = null, 
   if (requireKey && !apiKey) {
     throw new Error('FILORA_API_KEY is not set. Activate a prepaid fk_live_... key from 10 EUR at https://filora.fr/integrations-ia.html');
   }
-  const headers = { Accept: 'application/json', 'User-Agent': 'FiloraStudioMCP/1.1.0' };
+  const headers = { Accept: 'application/json', 'User-Agent': 'FiloraStudioMCP/1.2.0' };
   if (apiKey) headers.Authorization = `Bearer ${apiKey}`;
   if (body !== null) headers['Content-Type'] = 'application/json';
 
@@ -149,7 +167,9 @@ async function callFiloraApi(action, { method = 'GET', query = '', body = null, 
       throw new Error(`Unexpected non-JSON response (HTTP ${res.status})`);
     }
     if (!res.ok || parsed.ok === false) {
-      throw new Error(parsed.error || `Filora API HTTP ${res.status}`);
+      const code = parsed.code ? `[${parsed.code}] ` : '';
+      const hint = parsed.did_you_mean ? ` (did_you_mean: "${parsed.did_you_mean}")` : '';
+      throw new Error(`${code}${parsed.error || `Filora API HTTP ${res.status}`}${hint}`);
     }
     return parsed;
   } finally {
@@ -171,6 +191,8 @@ async function handleToolCall(name, rawArgs = {}) {
       return await callFiloraApi('balance', { requireKey: true, overrideKey });
     case 'filora_restore_photo':
       return await callFiloraApi('restore', { method: 'POST', body: args, requireKey: true, overrideKey });
+    case 'filora_generate_image':
+      return await callFiloraApi('generate_image', { method: 'POST', body: args, requireKey: true, overrideKey });
     case 'filora_animate_photo':
       return await callFiloraApi('animate', { method: 'POST', body: args, requireKey: true, overrideKey });
     case 'filora_get_job':
