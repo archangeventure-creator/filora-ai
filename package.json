@@ -1,0 +1,44 @@
+{
+  "name": "filora-studio-mcp",
+  "version": "1.1.0",
+  "mcpName": "fr.filora/studio-mcp",
+  "description": "Official Filora France (filora.fr & filora.studio) MCP Server, Gemini CLI Extension & Agent Skill — free 4K memory-film estimator, prepaid 2K photo restoration, and 1080p photo-to-video animation.",
+  "type": "module",
+  "bin": {
+    "filora-studio-mcp": "./mcp-server/index.mjs"
+  },
+  "main": "./mcp-server/index.mjs",
+  "files": [
+    "mcp-server/index.mjs",
+    "mcp-server/README.md",
+    "skills/filora-studio/SKILL.md",
+    "gemini-extension.json",
+    "GEMINI.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/archangeventure-creator/filora-ai.git"
+  },
+  "homepage": "https://filora.fr/integrations-ia.html",
+  "bugs": {
+    "url": "https://github.com/archangeventure-creator/filora-ai/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "filora",
+    "photo-restoration",
+    "image-to-video",
+    "memory-film",
+    "claude",
+    "gemini-cli",
+    "agent-skill"
+  ],
+  "author": "Filora France <contact@filora.fr> (https://filora.fr)",
+  "license": "MIT"
+}

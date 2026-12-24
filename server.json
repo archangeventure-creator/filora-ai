@@ -5,6 +5,10 @@
   "description": "Official Filora France MCP server: free 4K memory-film estimator, 2K HD vintage photo restoration (0.50 EUR), and 720p/1080p photo-to-video animation (1.20-2.40 EUR with free 2K pre-restoration) on prepaid keys.",
   "version": "1.1.0",
   "websiteUrl": "https://filora.fr/integrations-ia.html",
+  "repository": {
+    "url": "https://github.com/archangeventure-creator/filora-ai",
+    "source": "github"
+  },
   "remotes": [
     {
       "type": "streamable-http",
@@ -13,24 +17,6 @@
         {
           "name": "Authorization",
           "description": "Optional for free advisory tools. Required for paid restoration/animation: Bearer fk_live_... (from 10 EUR at https://filora.fr/integrations-ia.html)",
-          "isRequired": false,
-          "isSecret": true
-        }
-      ]
-    }
-  ],
-  "packages": [
-    {
-      "registryType": "npm",
-      "identifier": "filora-studio-mcp",
-      "version": "1.1.0",
-      "transport": {
-        "type": "stdio"
-      },
-      "environmentVariables": [
-        {
-          "name": "FILORA_API_KEY",
-          "description": "Prepaid Filora API key (fk_live_...) activated from 10 EUR at https://filora.fr/integrations-ia.html",
           "isRequired": false,
           "isSecret": true
         }
