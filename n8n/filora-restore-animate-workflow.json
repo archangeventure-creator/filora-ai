@@ -1,0 +1,78 @@
+{
+  "name": "Filora — Restauration HD 2K + Animation Vidéo 1080p (API Prépayée)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "Déclencheur Manuel",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://filora.fr/api/partner-v1.php?action=animate",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$env.FILORA_API_KEY}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"image_url\": \"https://exemple.fr/photo-famille.jpg\",\n  \"tier\": \"1080p_5s\",\n  \"aspect_ratio\": \"16:9\",\n  \"pre_restore\": true,\n  \"prompt\": \"Mouvement doux et naturel, sourires tendres, traits des visages 100 % préservés\"\n}"
+      },
+      "id": "filora-animate",
+      "name": "Filora — Lancer Animation 1080p (+ Restauration 2K 0€)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "amount": 10,
+        "unit": "seconds"
+      },
+      "id": "wait-10s",
+      "name": "Attendre 10 s",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [760, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://filora.fr/api/partner-v1.php?action=job&id={{$node[\"Filora — Lancer Animation 1080p (+ Restauration 2K 0€)\"].json[\"job_id\"]}}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$env.FILORA_API_KEY}}"
+            }
+          ]
+        }
+      },
+      "id": "filora-poll",
+      "name": "Filora — Vérifier Statut & Lien MP4",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1000, 300]
+    }
+  ],
+  "connections": {
+    "Déclencheur Manuel": {
+      "main": [[{ "node": "Filora — Lancer Animation 1080p (+ Restauration 2K 0€)", "type": "main", "index": 0 }]]
+    },
+    "Filora — Lancer Animation 1080p (+ Restauration 2K 0€)": {
+      "main": [[{ "node": "Attendre 10 s", "type": "main", "index": 0 }]]
+    },
+    "Attendre 10 s": {
+      "main": [[{ "node": "Filora — Vérifier Statut & Lien MP4", "type": "main", "index": 0 }]]
+    }
+  }
+}
