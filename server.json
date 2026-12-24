@@ -1,10 +1,19 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
-  "name": "fr.filora/studio-mcp",
-  "title": "Filora — Film Souvenir 4K & Animation Photo HD (France)",
-  "description": "Official Filora France MCP server: free 4K memory-film estimator, 2K HD vintage photo restoration (0.50 EUR), and 720p/1080p photo-to-video animation (1.20-2.40 EUR with free 2K pre-restoration) on prepaid keys.",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.archangeventure-creator/filora",
+  "title": "Filora — 4K Memory Films & HD Photo Animation",
+  "description": "4K memory-film price estimator, 2K vintage photo restoration & 1080p photo-to-video animation.",
   "version": "1.1.0",
   "websiteUrl": "https://filora.fr/integrations-ia.html",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/archangeventure-creator/filora-ai/main/chatgpt-custom-gpt/filora-gpt-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
   "repository": {
     "url": "https://github.com/archangeventure-creator/filora-ai",
     "source": "github"
@@ -16,7 +25,7 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Optional for free advisory tools. Required for paid restoration/animation: Bearer fk_live_... (from 10 EUR at https://filora.fr/integrations-ia.html)",
+          "description": "Optional for free advisory tools. Required for paid restoration/animation: Bearer fk_live_...",
           "isRequired": false,
           "isSecret": true
         }
