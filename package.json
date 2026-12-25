@@ -5,10 +5,11 @@
   "description": "Official Filora France (filora.fr & filora.studio) MCP Server, Gemini CLI Extension & Agent Skill — free 4K memory-film estimator, prepaid 2K HD AI image generation & photo restoration (0.15 EUR / ~$0.16 USD), and 720p/1080p photo-to-video animation (from 0.69 EUR / ~$0.75 USD, zero subscription).",
   "type": "module",
   "bin": {
-    "filora-studio-mcp": "./mcp-server/index.mjs"
+    "filora-studio-mcp": "cli.mjs"
   },
   "main": "./mcp-server/index.mjs",
   "files": [
+    "cli.mjs",
     "mcp-server/index.mjs",
     "mcp-server/README.md",
     "skills/filora-studio/SKILL.md",
