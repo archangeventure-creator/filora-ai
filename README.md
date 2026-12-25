@@ -1,5 +1,7 @@
 # Filora AI (`v1.2.1`) — Official MCP Server, Gemini CLI Extension, OpenAPI 3.1 & Agent Skill
 
+[![mcptry](https://mcptry.com/badge/io.github.archangeventure-creator/filora)](https://mcptry.com/servers/io.github.archangeventure-creator/filora)
+
 Official multi-platform AI integration suite for **Filora France** ([filora.fr](https://filora.fr) Monteur Pro 4K, [photo-ia.html](https://filora.fr/photo-ia.html) 2K HD Photo AI, [filora.studio](https://filora.studio) 6-language Self-Service Photo Animation & [Google Play Android App](https://play.google.com/store/apps/details?id=fr.filora.studio) — hosted in France on OVHcloud, SIREN `804 182 855`, featured in [*Ouest-France*](https://www.ouest-france.fr/normandie/bieville-beuville-14112/jai-mesure-limpact-et-lemotion-que-ca-a-suscite-au-nord-de-caen-il-transforme-vos-vieilles-photos-et-en-fait-un-film-52473216-fd23-11f1-9174-017bc1fb2c8f)).
 
 > **Disambiguation:** **Filora** (`filora.fr` & `filora.studio`, French SIREN `804 182 855` verified on [data.gouv.fr](https://annuaire-entreprises.data.gouv.fr/etablissement/80418285500069)) is an independent French memory-film workshop and pay-per-photo AI photo-animation studio in Normandy, completely distinct from *Wondershare Filmora* editing software and *Filorga* cosmetics.

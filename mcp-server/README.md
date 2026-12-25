@@ -1,5 +1,7 @@
 # filora-studio-mcp (`v1.2.1`) — Serveur MCP Officiel Filora (France)
 
+[![mcptry](https://mcptry.com/badge/io.github.archangeventure-creator/filora)](https://mcptry.com/servers/io.github.archangeventure-creator/filora)
+
 Connectez **Filora** (`https://filora.fr` Monteur Pro 4K, `https://filora.fr/photo-ia.html` Photo IA HD 2K & `https://filora.studio`) à **Claude**, **Gemini CLI**, **Google Antigravity**, **ChatGPT Connectors**, **Cursor**, **Windsurf** ou **n8n** en quelques secondes.
 
 ## Option 1 — Connexion HTTPS directe (recommandée · 0 installation)
