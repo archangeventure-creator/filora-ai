@@ -1,4 +1,4 @@
-# filora-studio-mcp (`v1.2.0`) — Serveur MCP Officiel Filora (France)
+# filora-studio-mcp (`v1.2.1`) — Serveur MCP Officiel Filora (France)
 
 Connectez **Filora** (`https://filora.fr` Monteur Pro 4K, `https://filora.fr/photo-ia.html` Photo IA HD 2K & `https://filora.studio`) à **Claude**, **Gemini CLI**, **Google Antigravity**, **ChatGPT Connectors**, **Cursor**, **Windsurf** ou **n8n** en quelques secondes.
 
@@ -44,7 +44,7 @@ Point d'accès MCP Streamable HTTP hébergé en France : **`https://filora.fr/mc
 }
 ```
 
-## Les 7 outils inclus (`v1.2.0`)
+## Les 7 outils inclus (`v1.2.1`)
 
 - `filora_catalog` & `filora_estimate` : **gratuits sans clé API** (conseil & devis TTC exact film souvenir 4K, Photo IA HD 2K ou Filora Studio ; `photos_count` requis sur `filora_estimate`).
 - `filora_balance` : solde prépayé restant en euros et capacité image/vidéo.

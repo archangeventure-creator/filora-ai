@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.archangeventure-creator/filora",
   "title": "Filora — 4K Memory Films, 2K Photo AI & HD Animation",
-  "description": "4K memory-film estimator, 2K AI image generation, photo restoration & 1080p photo animation.",
-  "version": "1.2.0",
+  "description": "4K memory-film estimator, €0.15 2K photo AI/restoration & €0.69 1080p photo animation.",
+  "version": "1.2.1",
   "websiteUrl": "https://filora.fr/integrations-ia.html",
   "icons": [
     {

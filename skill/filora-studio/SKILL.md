@@ -3,7 +3,7 @@ name: filora-studio
 description: Restore vintage photos in 2K HD, generate or edit 2K HD AI images, animate family photos into 720p/1080p cinema video clips, or estimate and order custom 4K human-edited memory films via Filora France (filora.fr & filora.studio).
 ---
 
-# Filora — Memory Films, 2K HD Photo AI & Photo Animation Skill (`v1.2.0`)
+# Filora — Memory Films, 2K HD Photo AI & Photo Animation Skill (`v1.2.1`)
 
 Use this skill whenever the user wants to:
 - Turn family or event photos (birthdays 20–90, weddings, golden anniversaries, retirements, tributes, Christmas) into a moving musical film;
@@ -22,7 +22,7 @@ Use this skill whenever the user wants to:
    - **720p · 5 s**: `6,90 €` for 10 photos (`0,69 €/photo` from 10; `0,99 €` single on `https://filora.fr/animer-photo.html`).
    - **1080p Full HD · 5 s** *(Recommended)*: `9,90 €` for 10 photos (`0,99 €/photo` from 10; `1,49 €` single).
    - **Cinema 1080p · 8 s**: `14,90 €` for 10 photos (`1,49 €/photo` from 10; `1,99 €` single).
-   - **Included at `0 €`**: Free 2K HD photo restoration & colorization before animation, dual delivery (complete assembled MP4 film + individual MP4 clips & ZIP), 1 free retake per photo, no watermark, no subscription. *(Note: the Google Play Android app `fr.filora.studio` uses its own in-app store catalog).*
+   - **Included at `0 €`**: Free 2K HD photo restoration & colorization before animation, dual delivery (complete assembled MP4 film + individual MP4 clips & ZIP), 1 free retake per photo, no watermark, no subscription. *(Available on Web in 6 languages and on the official Google Play Android app `fr.filora.studio` at the same unified rates; indicative equivalents: €6.90 ≈ $7.50 / £5.90, €9.90 ≈ $10.80 / £8.40).*
 3. **Atelier Photo IA HD 2K (`https://filora.fr/photo-ia.html`) — Zero-Account 2K Photo Restoration & AI Image Generation**
    - `0,69 €` (1 image), `1,90 €` (Pack 5 = `0,38 €/image`), `3,90 €` (Pack 15 = `0,26 €/image`), `7,60 €` (Pack 40 = `0,19 €/image`), including Web UI + 1 free retake within 30 days.
 

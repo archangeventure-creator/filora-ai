@@ -1,8 +1,8 @@
 {
   "name": "filora-studio-mcp",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "mcpName": "fr.filora/studio-mcp",
-  "description": "Official Filora France (filora.fr & filora.studio) MCP Server for Claude, Gemini CLI, Antigravity, Cursor, and Windsurf — free 4K memory-film estimator, prepaid 2K HD AI image generation & photo restoration (0.15 EUR), and 720p/1080p photo-to-video animation (from 0.69 EUR).",
+  "description": "Official Filora France (filora.fr & filora.studio) MCP Server, Gemini CLI Extension & Agent Skill — free 4K memory-film estimator, prepaid 2K HD AI image generation & photo restoration (0.15 EUR / ~$0.16 USD), and 720p/1080p photo-to-video animation (from 0.69 EUR / ~$0.75 USD, zero subscription).",
   "type": "module",
   "bin": {
     "filora-studio-mcp": "./index.mjs"
@@ -20,12 +20,20 @@
   "keywords": [
     "mcp",
     "model-context-protocol",
+    "mcp-server",
     "filora",
     "photo-restoration",
+    "photo-animation",
     "image-to-video",
+    "ai-image-generation",
+    "colorization",
+    "old-photos",
     "memory-film",
     "claude",
-    "gemini-cli"
+    "chatgpt",
+    "gemini-cli",
+    "antigravity",
+    "agent-skill"
   ],
   "author": "Filora France <contact@filora.fr> (https://filora.fr)",
   "license": "MIT"

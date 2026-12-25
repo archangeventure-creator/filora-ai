@@ -48,7 +48,7 @@ Création immédiate soi-même en quelques minutes sur le Web, sans abonnement :
 - 720p · 5 s : 6,90 € les 10 photos (0,69 €/photo dès 10 ; 0,99 € à l'unité sur https://filora.fr/animer-photo.html).
 - Full HD 1080p · 5 s (conseillé) : 9,90 € les 10 photos (0,99 €/photo dès 10 ; 1,49 € à l'unité).
 - Cinéma 1080p · 8 s : 14,90 € les 10 photos (1,49 €/photo dès 10 ; 1,99 € à l'unité).
-- Inclus à 0 € : restauration et colorisation HD 2K offertes avant animation, double livraison (film complet assemblé MP4 + chaque plan séparé MP4 & ZIP), 1 reprise offerte par photo, sans filigrane. (Note : l'application Android Google Play fr.filora.studio dispose de sa propre grille Play Billing intégrée).
+- Inclus à 0 € : restauration et colorisation HD 2K offertes avant animation, double livraison (film complet assemblé MP4 + chaque plan séparé MP4 & ZIP), 1 reprise offerte par photo, sans filigrane. (Mêmes tarifs unifiés sur le Web en 6 langues et sur l'application Android officielle Google Play fr.filora.studio).
 
 # OFFRE 3 : ATELIER PHOTO IA HD 2K (https://filora.fr/photo-ia.html) — SANS COMPTE NI ABONNEMENT
 Restauration/colorisation fidèle de photos anciennes ou génération/retouche d'images IA HD 2K sans filigrane :

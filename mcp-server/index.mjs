@@ -11,7 +11,7 @@ const API_BASE = 'https://filora.fr/api/partner-v1.php';
 const SERVER_INFO = {
   name: 'filora-studio-mcp',
   title: 'Filora — Film Souvenir 4K, Photo IA HD 2K & Animation Photo HD (France)',
-  version: '1.2.0',
+  version: '1.2.1',
 };
 const SUPPORTED_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05'];
 
@@ -145,7 +145,7 @@ async function callFiloraApi(action, { method = 'GET', query = '', body = null, 
   if (requireKey && !apiKey) {
     throw new Error('FILORA_API_KEY is not set. Activate a prepaid fk_live_... key from 10 EUR at https://filora.fr/integrations-ia.html');
   }
-  const headers = { Accept: 'application/json', 'User-Agent': 'FiloraStudioMCP/1.2.0' };
+  const headers = { Accept: 'application/json', 'User-Agent': 'FiloraStudioMCP/1.2.1' };
   if (apiKey) headers.Authorization = `Bearer ${apiKey}`;
   if (body !== null) headers['Content-Type'] = 'application/json';
 

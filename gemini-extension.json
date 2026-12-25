@@ -1,7 +1,7 @@
 {
   "name": "filora",
-  "version": "1.2.0",
-  "description": "Official Filora France (filora.fr & filora.studio) extension for Gemini CLI — free 4K memory-film estimator, 2K HD AI image generation & photo restoration (0.15 EUR), and 720p/1080p photo-to-video animation (from 0.69 EUR) on prepaid EUR keys (zero subscription, zero overage).",
+  "version": "1.2.1",
+  "description": "Official Filora France (filora.fr & filora.studio) MCP Server, Gemini CLI Extension & Agent Skill — free 4K memory-film estimator, prepaid 2K HD AI image generation & photo restoration (0.15 EUR / ~$0.16 USD), and 720p/1080p photo-to-video animation (from 0.69 EUR / ~$0.75 USD, zero subscription).",
   "contextFileName": "GEMINI.md",
   "settings": [
     {
