@@ -1,8 +1,8 @@
 {
   "name": "filora-studio-mcp",
-  "version": "1.2.1",
+  "version": "1.4.0",
   "mcpName": "fr.filora/studio-mcp",
-  "description": "Official Filora France (filora.fr & filora.studio) MCP Server, Gemini CLI Extension & Agent Skill — free 4K memory-film estimator, prepaid 2K HD AI image generation & photo restoration (0.15 EUR / ~$0.16 USD), and 720p/1080p photo-to-video animation (from 0.69 EUR / ~$0.75 USD, zero subscription).",
+  "description": "Official Filora France & filou.dev MCP Server & 35-Model Photo/SVG & 4K Video AI Gateway (17 Photo/SVG models from 0.01 EUR, 18 Video engines from 0.15 EUR, 2K photo restoration & 4K memory-film estimator).",
   "type": "module",
   "bin": {
     "filora-studio-mcp": "./index.mjs"
@@ -16,25 +16,25 @@
   "engines": {
     "node": ">=18.0.0"
   },
-  "homepage": "https://filora.fr/integrations-ia.html",
+  "homepage": "https://filou.dev/",
   "keywords": [
     "mcp",
     "model-context-protocol",
     "mcp-server",
+    "filou",
     "filora",
-    "photo-restoration",
-    "photo-animation",
+    "kling-4.5",
+    "seedance-2.6",
+    "nano-banana-3",
+    "text-to-video",
     "image-to-video",
     "ai-image-generation",
-    "colorization",
-    "old-photos",
-    "memory-film",
+    "photo-restoration",
     "claude",
     "chatgpt",
     "gemini-cli",
-    "antigravity",
-    "agent-skill"
+    "antigravity"
   ],
-  "author": "Filora France <contact@filora.fr> (https://filora.fr)",
+  "author": "Filora France <contact@filora.fr> (https://filou.dev)",
   "license": "MIT"
 }

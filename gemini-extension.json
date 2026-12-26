@@ -1,19 +1,19 @@
 {
   "name": "filora",
-  "version": "1.2.1",
-  "description": "Official Filora France (filora.fr & filora.studio) MCP Server, Gemini CLI Extension & Agent Skill — free 4K memory-film estimator, prepaid 2K HD AI image generation & photo restoration (0.15 EUR / ~$0.16 USD), and 720p/1080p photo-to-video animation (from 0.69 EUR / ~$0.75 USD, zero subscription).",
+  "version": "1.4.0",
+  "description": "Official Filora France & filou.dev MCP Server (35 Photo, Vector SVG & 4K Video AI Models from 0.01 EUR + 2K archival photo restoration & 4K memory-film estimator).",
   "contextFileName": "GEMINI.md",
   "settings": [
     {
       "name": "FILORA_API_KEY",
       "defaultValue": "",
-      "description": "Optional prepaid Filora API key (fk_live_...) activated from 10 EUR at https://filora.fr/integrations-ia.html",
+      "description": "Optional prepaid Filora API key (fk_live_... from 10 EUR at https://filou.dev/ or free sandbox key fk_test_filora_sandbox_000000000000000000000000)",
       "envVar": "FILORA_API_KEY"
     }
   ],
   "mcpServers": {
     "filora": {
-      "httpUrl": "https://filora.fr/mcp",
+      "httpUrl": "https://filou.dev/mcp",
       "headers": {
         "Authorization": "Bearer ${FILORA_API_KEY}"
       }

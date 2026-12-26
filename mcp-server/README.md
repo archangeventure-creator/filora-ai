@@ -1,57 +1,9 @@
-# filora-studio-mcp (`v1.2.1`) — Serveur MCP Officiel Filora (France)
+# filora-studio-mcp (`v1.4.0`) — filou.dev 35-Model Visual AI Gateway & Filora MCP Server
 
-[![mcptry](https://mcptry.com/badge/io.github.archangeventure-creator/filora)](https://mcptry.com/servers/io.github.archangeventure-creator/filora)
+Connect Claude, ChatGPT, Gemini CLI, Google Antigravity, Cursor, Windsurf, and n8n to **35 Photo, Vector `.SVG` & 4K Video AI models** (`/v1` from `€0.01` / `€0.15`) plus Filora's archival 2K photo restoration (`€0.15`) and memory-film animation (`from €0.69` with free 2K restoration) using one prepaid European key (`fk_live_...` from `€10`, no subscription) at **https://filou.dev/**.
 
-Connectez **Filora** (`https://filora.fr` Monteur Pro 4K, `https://filora.fr/photo-ia.html` Photo IA HD 2K & `https://filora.studio`) à **Claude**, **Gemini CLI**, **Google Antigravity**, **ChatGPT Connectors**, **Cursor**, **Windsurf** ou **n8n** en quelques secondes.
-
-## Option 1 — Connexion HTTPS directe (recommandée · 0 installation)
-
-Point d'accès MCP Streamable HTTP hébergé en France : **`https://filora.fr/mcp`**
-
-- **Claude Code :**
-  ```bash
-  claude mcp add --transport http filora https://filora.fr/mcp --header "Authorization: Bearer fk_live_votre_cle"
-  ```
-- **Gemini CLI :**
-  ```bash
-  gemini mcp add --transport http filora https://filora.fr/mcp -H "Authorization: Bearer fk_live_votre_cle"
-  ```
-- **Cursor / Windsurf / Antigravity (`mcp.json` / `mcp_config.json`) :**
-  ```json
-  {
-    "mcpServers": {
-      "filora": {
-        "url": "https://filora.fr/mcp",
-        "headers": {
-          "Authorization": "Bearer fk_live_votre_cle"
-        }
-      }
-    }
-  }
-  ```
-
-## Option 2 — Serveur local `stdio` via `npx`
-
-```json
-{
-  "mcpServers": {
-    "filora": {
-      "command": "npx",
-      "args": ["-y", "github:archangeventure-creator/filora-ai"],
-      "env": {
-        "FILORA_API_KEY": "fk_live_votre_cle"
-      }
-    }
-  }
-}
-```
-
-## Les 7 outils inclus (`v1.2.1`)
-
-- `filora_catalog` & `filora_estimate` : **gratuits sans clé API** (conseil & devis TTC exact film souvenir 4K, Photo IA HD 2K ou Filora Studio ; `photos_count` requis sur `filora_estimate`).
-- `filora_balance` : solde prépayé restant en euros et capacité image/vidéo.
-- `filora_restore_photo` : restauration & colorisation HD 2K (`0,15 €` TTC sur API prépayée, recrédit auto en cas d'échec).
-- `filora_generate_image` : génération ou retouche d'image IA HD 2K sans filigrane (`0,15 €` TTC sur API prépayée, recrédit auto en cas d'échec).
-- `filora_animate_photo` & `filora_get_job` : animation vidéo MP4 sans filigrane (`0,69 €` en 720p · 5 s, `0,99 €` en 1080p · 5 s, `1,49 €` en Cinéma 1080p · 8 s, restauration HD 2K préalable offerte à `0 €`).
-
-Clés prépayées sans abonnement dès 10 € : **https://filora.fr/integrations-ia.html**
+- **Remote HTTP MCP (no Node.js required)**: `https://filou.dev/mcp`
+- **Free €0 Sandbox Key**: `fk_test_filora_sandbox_000000000000000000000000`
+- **Live 35-Model Catalog**: `https://filou.dev/v1/models`
+- **OpenAPI 3.1 Schema**: `https://filou.dev/openapi.json`
+- **Local `stdio` runner**: `FILORA_API_KEY=fk_live_... npx -y filora-studio-mcp`

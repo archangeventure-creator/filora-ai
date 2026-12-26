@@ -6,8 +6,8 @@ startCommand:
     properties:
       filoraApiKey:
         type: string
-        title: "Filora Prepaid API Key (Optional)"
-        description: "Optional prepaid key (fk_live_...) from https://filora.fr/integrations-ia.html (from 10 EUR, zero subscription). Advisory tools (filora_catalog, filora_estimate) work without a key."
+        title: "Filora / filou.dev Prepaid API Key (Optional)"
+        description: "Optional prepaid key (fk_live_...) from https://filou.dev/ (from 10 EUR, zero subscription, or free sandbox key fk_test_filora_sandbox_000000000000000000000000). Discovery & advisory tools (filora_catalog, filora_list_models, filora_estimate) work without a key."
         default: ""
   commandFunction: |-
     (config) => ({

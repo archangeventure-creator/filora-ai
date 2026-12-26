@@ -1,8 +1,8 @@
 {
   "name": "filora-studio-mcp",
-  "version": "1.2.1",
+  "version": "1.4.0",
   "mcpName": "fr.filora/studio-mcp",
-  "description": "Official Filora France (filora.fr & filora.studio) MCP Server, Gemini CLI Extension & Agent Skill — free 4K memory-film estimator, prepaid 2K HD AI image generation & photo restoration (0.15 EUR / ~$0.16 USD), and 720p/1080p photo-to-video animation (from 0.69 EUR / ~$0.75 USD, zero subscription).",
+  "description": "Official Filora France & filou.dev MCP Server, 35-Model Photo/SVG & 4K Video /v1 AI Gateway, Gemini CLI Extension & Agent Skill — 17 Photo/SVG models from 0.01 EUR, 18 Video engines 480p-4K from 0.15 EUR (Kling 4.5, Seedance 2.6, Nano Banana 3 8K, Sunburst 4K, Omni 1.2, PixVerse V7), 2K photo restoration & 4K memory-film estimator.",
   "type": "module",
   "bin": {
     "filora-studio-mcp": "cli.mjs"
@@ -28,7 +28,7 @@
     "type": "git",
     "url": "git+https://github.com/archangeventure-creator/filora-ai.git"
   },
-  "homepage": "https://filora.fr/integrations-ia.html",
+  "homepage": "https://filou.dev/",
   "bugs": {
     "url": "https://github.com/archangeventure-creator/filora-ai/issues"
   },
@@ -36,20 +36,24 @@
     "mcp",
     "model-context-protocol",
     "mcp-server",
+    "filou",
     "filora",
-    "photo-restoration",
-    "photo-animation",
+    "kling-4.5",
+    "seedance-2.6",
+    "nano-banana-3",
+    "gemini-omni",
+    "pixverse",
+    "recraft-svg",
+    "text-to-video",
     "image-to-video",
     "ai-image-generation",
+    "photo-restoration",
     "colorization",
-    "old-photos",
-    "memory-film",
     "claude",
     "chatgpt",
     "gemini-cli",
-    "antigravity",
-    "agent-skill"
+    "antigravity"
   ],
-  "author": "Filora France <contact@filora.fr> (https://filora.fr)",
+  "author": "Filora France <contact@filora.fr> (https://filou.dev)",
   "license": "MIT"
 }

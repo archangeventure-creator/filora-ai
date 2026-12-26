@@ -1,15 +1,19 @@
-# Filora — Official Gemini CLI Context (`filora.fr` & `filora.studio`)
+---
+name: filora-studio
+description: Generate images (1K-8K) & editable Vector .SVG across 17 models (Nano Banana 3 8K, GPT Image 2.6 Sunburst 4K, Seedream 5.5, Kling Image 4.0, Recraft SVG from €0.01), generate 480p-4K videos across 18 engines (Kling 4.5, Seedance 2.6, Gemini Omni 1.2, PixVerse V7, Wan 4, Grok Video 1.5, Muse Video 2 from €0.15), restore vintage photos in 2K HD (€0.15), or estimate custom 4K memory films via filou.dev & Filora France.
+---
 
-You have access to the official **Filora France** remote MCP server (`filora`) hosted in France (`https://filora.fr/mcp`).
+# filou.dev × Filora — 35-Model Photo/SVG & 4K Video `/v1` Gateway + Archival Photo Restoration Skill (`v1.4.0`)
 
-## Capabilities & Routing
-
-1. **Free Advisory & Exact Pricing (Zero API Key Required)**:
-   - Call `filora_estimate` (`photos_count` integer required) or `filora_catalog` whenever the user wants to estimate, compare, or plan a memory film, photo restoration, AI image generation, or photo-to-video animation.
-   - **Filora Monteur Pro (`https://filora.fr`)**: Human video editor in Normandy (`Clip Court 99 €` 2 min 1080p, `Le Film Signature 149 €` 3 min **Master 4K UHD included**, `Le Grand Film 229 €` 5 min **4K + Custom Song + Custom Scene included**, plus free 30-photo closing slideshow, prior restoration, Smart TV 4K screening code, and zero-commission WhatsApp group gift).
-   - **Filora Studio Web (`https://filora.studio`)**: Immediate self-service in 6 languages (`6,90 €` 720p, `9,90 €` 1080p Full HD, or `14,90 €` Cinema 8s for 10 photos — single photo from `0,99 €` on `https://filora.fr/animer-photo.html` — with **free 2K HD photo restoration & colorization** included before animation, 1 free retake, no subscription, no watermark).
-   - **Atelier Photo IA HD 2K (`https://filora.fr/photo-ia.html`)**: Zero-account 2K HD photo restoration, colorization & AI image generation (`0,69 €` single, `1,90 €` pack of 5, `3,90 €` pack of 15, `7,60 €` pack of 40 = `0,19 €/image`, 1 free retake within 30 days).
-
-2. **Prepaid Photo Restoration, 2K AI Image Generation & Video Animation (`FILORA_API_KEY`)**:
-   - Before calling `filora_restore_photo` (`0,15 €` TTC), `filora_generate_image` (`0,15 €` TTC), or `filora_animate_photo` (`0,69 €` `720p_5s` / `0,99 €` `1080p_5s` / `1,49 €` `1080p_8s` TTC with `pre_restore: true` included at `0 €`), check balance with `filora_balance` and confirm the cost with the user. *(Note: `0,15 €` applies to prepaid API keys activated from `10 €` without Web UI/retake, whereas `0,19 €` is the Web Pack of 40 at `7,60 €` on `photo-ia.html` including Web UI + 1 free retake).*
-   - Poll `filora_get_job` every 6–8 seconds until `status` is `succeeded` (30-day private HTTPS MP4 URL) or `refunded` (instant automatic recredit if a photo fails).
+- **Portal & Prepaid Keys (from €10 TTC, no subscription, optional 3DS auto-recharge):** `https://filou.dev/`
+- **Free €0 Developer Sandbox Key:** `fk_test_filora_sandbox_000000000000000000000000`
+- **Remote Streamable HTTP MCP (9 tools):** `https://filou.dev/mcp`
+- **OpenAI-Compatible `/v1` Endpoints:**
+  - `GET https://filou.dev/v1/models` (live pricing across 17 Photo/SVG + 18 Video models)
+  - `POST https://filou.dev/v1/images/generations` & `/v1/images/edits`
+  - `POST https://filou.dev/v1/videos/generations` -> poll `GET https://filou.dev/v1/videos/{id}`
+- **Enriched Filora Family Memory Endpoints:**
+  - `GET https://filou.dev/api/partner-v1.php?action=catalog` & `POST ?action=estimate` (`0 €`)
+  - `POST https://filou.dev/api/partner-v1.php?action=restore` (`0,15 €` 2K HD archival restoration & colorization)
+  - `POST https://filou.dev/api/partner-v1.php?action=animate` (`0,69 €` / `0,99 €` / `1,49 €` with free `0 €` 2K pre-restoration)
+  - Human-edited 4K family memory films in Normandy: `https://filora.fr/` (`99 €` / `149 €` 4K / `229 €` Grand Film) · Self-service Web/Android Studio: `https://filora.studio/` (`6,90 €` / 10 photos).

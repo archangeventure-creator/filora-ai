@@ -1,10 +1,10 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.archangeventure-creator/filora",
-  "title": "Filora — 4K Memory Films, 2K Photo AI & HD Animation",
-  "description": "4K memory-film estimator, €0.15 2K photo AI/restoration & €0.69 1080p photo animation.",
-  "version": "1.2.1",
-  "websiteUrl": "https://filora.fr/integrations-ia.html",
+  "title": "Filora & filou.dev — 35 Photo, SVG & 4K Video Models + 2K Restoration",
+  "description": "35 Photo, SVG & 4K Video AI models (/v1 from €0.01) + 2K photo restoration & memory-film tools.",
+  "version": "1.4.0",
+  "websiteUrl": "https://filou.dev/",
   "icons": [
     {
       "src": "https://raw.githubusercontent.com/archangeventure-creator/filora-ai/main/chatgpt-custom-gpt/filora-gpt-icon.png",
@@ -21,11 +21,23 @@
   "remotes": [
     {
       "type": "streamable-http",
+      "url": "https://filou.dev/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional for free discovery/advisory tools. Required for generation: Bearer fk_live_... (or free sandbox key)",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    },
+    {
+      "type": "streamable-http",
       "url": "https://filora.fr/mcp",
       "headers": [
         {
           "name": "Authorization",
-          "description": "Optional for free advisory tools. Required for paid restoration/animation: Bearer fk_live_...",
+          "description": "Mirror endpoint on filora.fr (same fk_live_... prepaid key)",
           "isRequired": false,
           "isSecret": true
         }
