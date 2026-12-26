@@ -1,0 +1,86 @@
+{
+  "name": "Filou.dev — Generate Vector SVG, 8K Image & 1080p Kling 4.5 Video (OpenAI /v1 Compatible)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://filou.dev/v1/images/generations",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer fk_test_filora_sandbox_000000000000000000000000"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"model\":\"recraft-v4.1-vector\",\"prompt\":\"Clean geometric SaaS emblem, flat vector SVG\",\"resolution\":\"vector\",\"aspect_ratio\":\"1:1\"}"
+      },
+      "id": "2",
+      "name": "Filou.dev — Generate Editable Vector SVG",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://filou.dev/v1/videos/generations",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer fk_test_filora_sandbox_000000000000000000000000"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"model\":\"kling-4.5\",\"prompt\":\"Golden-hour coastal portrait, subtle breeze\",\"resolution\":\"1080p\",\"duration\":5,\"aspect_ratio\":\"16:9\"}"
+      },
+      "id": "3",
+      "name": "Filou.dev — Generate Kling 4.5 1080p Video",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Filou.dev — Generate Editable Vector SVG",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Filou.dev — Generate Kling 4.5 1080p Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

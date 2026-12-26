@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * filora-studio-mcp (v1.4.0) — Official Filora France & filou.dev MCP Server (stdio JSON-RPC 2.0)
+ * filora-studio-mcp (v1.5.0) — Official Filora France & filou.dev MCP Server (stdio JSON-RPC 2.0)
  * Zero external runtime dependencies (runs directly on Node.js >= 18).
  * Remote Streamable HTTP alternative (zero Node.js required): https://filou.dev/mcp (mirror: https://filora.fr/mcp)
  */
@@ -15,7 +15,7 @@ const SANDBOX_KEY = 'fk_test_filora_sandbox_000000000000000000000000';
 const SERVER_INFO = {
   name: 'filora-studio-mcp',
   title: 'Filora AI & filou.dev — 35 Photo, SVG & 4K Video Models + 2K Photo Restoration',
-  version: '1.4.0',
+  version: '1.5.0',
 };
 const SUPPORTED_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05'];
 
@@ -206,7 +206,7 @@ async function callFiloraApi(action, { method = 'GET', query = '', body = null, 
   }
   const headers = {
     Accept: 'application/json',
-    'User-Agent': 'Mozilla/5.0 (compatible; FiloraStudioMCP/1.4.0; +https://filou.dev)',
+    'User-Agent': 'Mozilla/5.0 (compatible; FiloraStudioMCP/1.5.0; +https://filou.dev)',
   };
   if (apiKey) headers.Authorization = `Bearer ${apiKey}`;
   let reqBody = body;

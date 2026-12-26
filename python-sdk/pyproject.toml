@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "filou-ai"
+version = "1.5.0"
+description = "Official Python SDK & CLI for Filou (filou.dev) — Prepaid EUR OpenAI-compatible /v1 API & Remote MCP for 35 Photo 8K, Vector SVG & 4K Video AI models (Kling 4.5, Seedance 2.6, Nano Banana 3, GPT Image 2.6, Recraft SVG)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "Filora France", email = "contact@filora.fr" }]
+keywords = [
+  "filou", "filora", "kling-4.5", "seedance-2.6", "nano-banana-3",
+  "gpt-image-2.6", "recraft-svg", "vector-svg-api", "video-generation-api",
+  "image-generation-api", "openai-compatible", "mcp", "model-context-protocol"
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Graphics",
+  "Topic :: Multimedia :: Video",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.optional-dependencies]
+openai = ["openai>=1.40.0"]
+
+[project.scripts]
+filou-ai = "filou_ai.cli:main"
+
+[project.urls]
+Homepage = "https://filou.dev/en/"
+Documentation = "https://filou.dev/llms-full.txt"
+OpenAPI = "https://filou.dev/openapi.json"
+Repository = "https://github.com/archangeventure-creator/filora-ai"
+
+[tool.setuptools.packages.find]
+where = ["src"]

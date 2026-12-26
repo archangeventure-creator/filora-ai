@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.archangeventure-creator/filou-mcp",
+  "title": "Filou (filou.dev) — 35 Photo 8K, Vector SVG & 4K Video AI Models (/v1 & MCP)",
+  "description": "Prepaid EUR media API & MCP: Kling 4.5, Seedance 2.6, Nano Banana 3 8K, GPT Image 2.6, Recraft SVG.",
+  "version": "1.5.0",
+  "websiteUrl": "https://filou.dev/en/",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/archangeventure-creator/filora-ai/main/chatgpt-custom-gpt/filora-gpt-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/archangeventure-creator/filora-ai",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://filou.dev/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional for free discovery/pricing tools. For generation: Bearer fk_live_... (or free €0 sandbox)",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

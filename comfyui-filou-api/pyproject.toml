@@ -1,0 +1,15 @@
+[project]
+name = "comfyui-filou-api"
+description = "Generate 8K images (Nano Banana 3, GPT Image 2.6 Sunburst), editable Vector .SVG files (Recraft V4.1), and 4K videos (Kling 4.5, Seedance 2.6, Gemini Omni 1.2) inside ComfyUI using one prepaid EUR key from https://filou.dev (no local 24GB GPU or subscription required)."
+version = "1.5.0"
+license = { text = "MIT" }
+dependencies = ["Pillow", "numpy"]
+
+[project.urls]
+Repository = "https://github.com/archangeventure-creator/comfyui-filou-api"
+Homepage = "https://filou.dev/en/"
+
+[tool.comfy]
+PublisherId = "filora-france"
+DisplayName = "Filou.dev — 35 Photo 8K, Vector SVG & 4K Video Models (Prepaid EUR)"
+Icon = "https://filou.dev/assets/icons/favicon.svg"
