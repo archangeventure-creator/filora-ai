@@ -31,8 +31,8 @@ npx -y filou-cli doctor
 | **`filou-cli`** | npm | `npx -y filou-cli mcp-config` | 1-click MCP config for Claude / Cursor / Windsurf / VS Code + `filou doctor` + `filou generate` |
 | **`filora-studio-mcp`** | npm | `npx -y filora-studio-mcp` | Official stdio & Remote Streamable HTTP MCP bridge (`v1.5.0`) |
 | **Remote HTTP MCP** | Live | `https://filou.dev/mcp` | Zero local install · 9 tools · Official MCP Registry + Glama verified · AI Catalog `/.well-known/ai-catalog.json` |
-| **Filora Studio Desktop (`v1.2.0`)** | GitHub Release | [`desktop-v1.2.0`](https://github.com/archangeventure-creator/filora-ai/releases/tag/desktop-v1.2.0) · [filou.dev/desktop](https://filou.dev/desktop/) | Free Windows x64 portable 4K NLE (0 € local export, FFmpeg 9.0.2 bundled) + pay-per-use AI (`WELCOME_DESKTOP` €10→€13) |
-| **Filora Web Studio Pro** | Live Web | [`https://filora.studio/pro/`](https://filora.studio/pro/) | Browser 4-track video editor (0 € local export, 5 LUTs) connected live to 35 EUR models |
+| **Filou Studio Desktop (`v1.2.1`)** | GitHub Release | [`filou-studio-v1.2.1`](https://github.com/archangeventure-creator/filora-ai/releases/tag/filou-studio-v1.2.1) · [filou.dev/desktop](https://filou.dev/desktop/) | Free Windows x64 portable 4K NLE (0 € local export, FFmpeg 9.0.2 GPLv3 external binary + notices) + pay-per-use AI (`WELCOME_DESKTOP` €10→€13) |
+| **Filou Studio Web** | Live Web | [`https://filou.dev/studio/`](https://filou.dev/studio/) | Browser 4-track video editor (0 € local export, 5 LUTs) connected live to 35 EUR models |
 | **€0 Playground & ROI Calculator** | Live Web | [`https://filou.dev/playground/`](https://filou.dev/playground/) | Live €0 Sandbox tester for all 35 models + EUR ROI calculator vs fal.ai / Replicate |
 | **ComfyUI Custom Nodes (`v2.2.0`)** | GitHub | [`comfyui-filou-api/`](./comfyui-filou-api) | 5 hardened nodes (zero key leak in PNG metadata, 24/24 tests) for 8K photo, `.SVG` & 4K video |
 | **n8n Templates Pack (`v2.0.0`)** | GitHub | [`n8n/templates-2027/`](./n8n/templates-2027) | 5 one-click €0 Sandbox workflows + 5 Creator Hub Header Auth templates (0 `$env`, bounded polling) |
