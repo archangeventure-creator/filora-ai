@@ -1,0 +1,487 @@
+{
+  "name": "Filou.dev — YouTube Shorts Faceless Factory (4 Scenes 9:16 + Local FFmpeg Recipe)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "> **Creator Hub Edition (Zero Embedded Keys):** Create one **Header Auth** credential (`Name: Authorization`, `Value: Bearer <your key>`) and attach it to the Filou HTTP nodes.\n\n## YouTube Shorts / Reels Faceless Factory (4 Scenes 9:16)\n\n**100% Native n8n Nodes + [Filou.dev](https://filou.dev/en/) (`v238.1` EUR Pricing, VAT n/a art. 293 B CGI)**\n\n### Pipeline & Live Cost\n1. Splits your short-form script into **4 vertical 9:16 scenes**.\n2. Generates **4 vertical 2K keyframes** with **`nano-banana-3`** (`€0.04` × 4 = **€0.16**).\n3. Animates every scene into a **5s 9:16 video clip**:\n   - **Economy (`muse-video-2`, 720p, 5s @ €0.15)**: 4 clips = **€0.60** (**€0.76 total Short**)\n   - **Full HD (`gemini-omni-1.2-flash`, 1080p, 5s @ €0.25)**: 4 clips = **€1.00** (**€1.16 total Short**)\n4. Bounded per-item polling (`SplitInBatches` v3 + 10-min deadline + `auto_refunded_cents`).\n5. Outputs an ordered **4-clip playlist**, synchronized **`.srt` captions**, and a ready-to-run **local FFmpeg stitch recipe**.\n\n### Free €0 Sandbox Test & Production Switch\nRuns immediately with Filou's public non-secret Sandbox header (`<YOUR_FILOU_SANDBOX_OR_LIVE_KEY>`).\nFor production: **1.** Delete the manual `Authorization` header on each Filou HTTP node. **2.** Select **Generic Credential Type -> Header Auth** (`Authorization: Bearer <YOUR_FILOU_LIVE_KEY>`). **3.** Test 1 item first.\nPrepaid packs: `WELCOME_DESKTOP` (€10 -> €13) · `PILOTE50` (€50 -> €60) at [filou.dev/partenaires/](https://filou.dev/partenaires/).",
+        "height": 500,
+        "width": 580,
+        "color": 5
+      },
+      "id": "a2020000-0002-4000-8000-000000000001",
+      "name": "Sticky Note — Faceless Shorts Economics",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        80,
+        20
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "a2020000-0002-4000-8000-000000000002",
+      "name": "Manual Test Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        100,
+        620
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "yt-2",
+              "name": "short_title",
+              "value": "Why 19th-Century Lighthouses Still Inspire Modern Engineers",
+              "type": "string"
+            },
+            {
+              "id": "yt-3",
+              "name": "video_tier",
+              "value": "fullhd_omni",
+              "type": "string"
+            },
+            {
+              "id": "yt-4",
+              "name": "run_id",
+              "value": "={{ String($execution.id || 'shorts-demo-001').replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 48) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a2020000-0002-4000-8000-000000000003",
+      "name": "Config — Script & Quality Tier",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        360,
+        620
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $input.first().json;\nconst useEconomy = cfg.video_tier === 'economy_muse';\nconst videoModel = useEconomy ? 'muse-video-2' : 'gemini-omni-1.2-flash';\nconst videoResolution = useEconomy ? '720p' : '1080p';\nconst videoMaxCostCents = useEconomy ? 18 : 30;\nconst runId = String(cfg.run_id || 'shorts-demo-001').replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 48);\n\nconst scenes = [\n  {\n    scene_number: 1,\n    caption: 'In 1860, storms smashed coastal towers in a single night.',\n    image_prompt: 'Dramatic vertical 9:16 historical photograph of a granite lighthouse standing against towering Atlantic storm waves at dusk, moody cinema lighting, 35mm film grain.',\n    motion_prompt: 'Slow dramatic aerial push-in toward the granite lighthouse as ocean spray rises through golden twilight mist, atmospheric wind sound, vertical 9:16.'\n  },\n  {\n    scene_number: 2,\n    caption: 'Then French physicist Augustin Fresnel invented a curved glass lens.',\n    image_prompt: 'Close-up vertical 9:16 editorial macro shot of an intricate brass and crystal Fresnel lighthouse lens refracting warm amber light beams inside a glass lantern room.',\n    motion_prompt: 'Smooth slow orbital camera rotation around the glowing brass Fresnel crystal prism as warm golden light rays sweep across the glass, vertical 9:16.'\n  },\n  {\n    scene_number: 3,\n    caption: 'His stepped prism bent light 35 kilometers across open sea.',\n    image_prompt: 'Vertical 9:16 wide coastal twilight vista showing a brilliant lighthouse beam cutting horizontally across dark blue Normandy waters toward distant ships.',\n    motion_prompt: 'Steady gentle camera pan following the bright lighthouse light beam sweeping over calm night ocean waves under starry skies, vertical 9:16.'\n  },\n  {\n    scene_number: 4,\n    caption: 'The same optical math still powers solar concentrators today.',\n    image_prompt: 'Vertical 9:16 modern clean architectural shot of futuristic sunlight concentrator glass lenses gleaming at sunrise in a Mediterranean valley.',\n    motion_prompt: 'Smooth upward crane shot across gleaming optical glass panels catching golden sunrise flares, inspiring subtle ambient sound, vertical 9:16.'\n  }\n];\n\nreturn scenes.map((s) => ({\n  json: {\n    ...s,\n    short_title: cfg.short_title,\n    video_tier: cfg.video_tier,\n    run_id: runId,\n    image_model: 'nano-banana-3',\n    video_model: videoModel,\n    video_resolution: videoResolution,\n    video_max_cost_cents: videoMaxCostCents,\n    img_idempotency_key: `n8n-short-img-${runId}-s${s.scene_number}`,\n    vid_idempotency_key: `n8n-short-vid-${runId}-s${s.scene_number}`\n  }\n}));"
+      },
+      "id": "a2020000-0002-4000-8000-000000000004",
+      "name": "Split Script into 4 Vertical 9:16 Scenes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        620,
+        620
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://filou.dev/v1/images/generations",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "Filou-n8n-Template/1.0"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ $json.img_idempotency_key }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'nano-banana-3', prompt: $json.image_prompt, resolution: '2k', aspect_ratio: '9:16', max_cost_cents: 6 }) }}",
+        "options": {
+          "timeout": 90000
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "a2020000-0002-4000-8000-000000000005",
+      "name": "Generate 9:16 Keyframe (Nano Banana 3 · €0.04)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        620
+      ],
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://filou.dev/v1/videos/generations",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "Filou-n8n-Template/1.0"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ $('Split Script into 4 Vertical 9:16 Scenes').item.json.vid_idempotency_key }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: $('Split Script into 4 Vertical 9:16 Scenes').item.json.video_model, prompt: $('Split Script into 4 Vertical 9:16 Scenes').item.json.motion_prompt, image_url: $json.data[0].url, resolution: $('Split Script into 4 Vertical 9:16 Scenes').item.json.video_resolution, duration: 5, aspect_ratio: '9:16', generate_audio: true, max_cost_cents: $('Split Script into 4 Vertical 9:16 Scenes').item.json.video_max_cost_cents }) }}",
+        "options": {
+          "timeout": 90000
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "a2020000-0002-4000-8000-000000000006",
+      "name": "Animate Scene (Muse Video 2 / Omni 1.2 Flash)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1140,
+        620
+      ],
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "jsCode": "const scenes = $('Split Script into 4 Vertical 9:16 Scenes').all().map((i) => i.json);\nconst keyframes = $('Generate 9:16 Keyframe (Nano Banana 3 · €0.04)').all().map((i) => i.json);\nconst submitted = $input.all().map((i) => i.json);\nconst jobIdRe = /^[A-Za-z0-9_-]{1,128}$/;\n\nreturn submitted.map((res, i) => {\n  const s = scenes[i] || {};\n  const kf = keyframes[i] || {};\n  const jobId = String(res.id || res.job_id || '').trim();\n  const validId = jobIdRe.test(jobId);\n  const status = String(res.status ?? '').toLowerCase();\n  const immediateUrl = String(res.video_url || res.download_url || '');\n  let initialState = 'pending';\n  if (immediateUrl && (status === 'completed' || status === 'succeeded')) {\n    initialState = 'done';\n  } else if (!validId) {\n    initialState = 'failed';\n  }\n  return {\n    json: {\n      item_key: `scene_${String(s.scene_number || i + 1).padStart(2, '0')}`,\n      scene_number: Number(s.scene_number || i + 1),\n      caption: s.caption || '',\n      keyframe_url: kf.data?.[0]?.url || '',\n      video_model: s.video_model || res.model || '',\n      video_resolution: s.video_resolution || '1080p',\n      job_id: jobId,\n      _valid_job_id: validId,\n      _initial_state: initialState,\n      _expected_count: submitted.length,\n      sandbox: Boolean(res.sandbox),\n      submitted_cost_cents: Number(res.cost_cents || 0),\n      video_url: immediateUrl,\n      raw_error: validId ? null : 'Missing or invalid job_id'\n    }\n  };\n});"
+      },
+      "id": "a2020000-0002-4000-8000-000000000007",
+      "name": "Seed Scene Poll Queue",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1380,
+        620
+      ]
+    },
+    {
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "id": "a2020000-0002-4000-8000-000000000008",
+      "name": "Loop Over Scene Jobs",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1620,
+        620
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nconst now = Date.now();\nreturn [{\n  json: {\n    ...item,\n    _state: item._initial_state || 'pending',\n    _started_ms: now,\n    _deadline_ms: now + 600000,\n    auto_refunded_cents: 0\n  }\n}];"
+      },
+      "id": "a2020000-0002-4000-8000-000000000009",
+      "name": "Init Per-Scene Deadline (10 min)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1860,
+        740
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "yt-pending",
+              "leftValue": "={{ $json._state === 'pending' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a2020000-0002-4000-8000-000000000010",
+      "name": "IF Scene Still Pending",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2100,
+        740
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 5,
+        "unit": "seconds"
+      },
+      "id": "a2020000-0002-4000-8000-000000000011",
+      "name": "Wait 5s (Scene Poll)",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "webhookId": "b2020000-0002-4000-8000-000000000011",
+      "position": [
+        2340,
+        860
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://filou.dev/v1/videos/{{ encodeURIComponent($json.job_id) }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "Filou-n8n-Template/1.0"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "a2020000-0002-4000-8000-000000000012",
+      "name": "Poll Scene Video Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2580,
+        860
+      ],
+      "onError": "continueRegularOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "jsCode": "const meta = $('Init Per-Scene Deadline (10 min)').first().json;\nconst resp = $input.first().json || {};\nconst httpStatus = Number(resp.statusCode || (resp.error ? 500 : 200));\nconst body = (resp.body && typeof resp.body === 'object') ? resp.body : resp;\nconst isTimedOut = Date.now() > Number(meta._deadline_ms);\n\nlet nextState = 'failed';\nlet statusLabel = String(body.status ?? '').toLowerCase();\nlet videoUrl = '';\nlet refundedCents = 0;\nlet rawError = null;\n\nif (httpStatus === 401 || httpStatus === 403 || httpStatus === 404) {\n  nextState = 'failed';\n  statusLabel = `http_${httpStatus}`;\n  rawError = `Non-retryable HTTP ${httpStatus} while polling job ${meta.job_id}`;\n} else if (httpStatus === 429 || httpStatus >= 500 || resp.error) {\n  nextState = isTimedOut ? 'timeout' : 'pending';\n  statusLabel = isTimedOut ? 'timeout' : `retryable_http_${httpStatus}`;\n  rawError = isTimedOut ? `Local poll deadline reached; check GET /v1/videos/${meta.job_id} manually.` : null;\n} else if (statusLabel === 'completed' || statusLabel === 'succeeded') {\n  nextState = 'done';\n  videoUrl = String(body.video_url || body.download_url || '');\n} else if (['failed', 'canceled', 'cancelled', 'error'].includes(statusLabel)) {\n  nextState = 'failed';\n  refundedCents = Number(body.auto_refunded_cents || body.refunded_cents || (body.auto_refunded ? meta.submitted_cost_cents : 0));\n  rawError = body.error || body.message || 'Scene render failed (auto-recredited by Filou.dev)';\n} else if (['in_progress', 'queued', 'pending', 'processing', 'starting', ''].includes(statusLabel)) {\n  nextState = isTimedOut ? 'timeout' : 'pending';\n  if (isTimedOut) {\n    statusLabel = 'timeout';\n    rawError = `Local poll timed out (NOT refunded). Resume manually via GET /v1/videos/${meta.job_id}.`;\n  }\n} else {\n  nextState = 'failed';\n  rawError = `Unexpected status '${statusLabel}'`;\n}\n\nreturn [{\n  json: {\n    ...meta,\n    _state: nextState,\n    status: statusLabel || nextState,\n    video_url: videoUrl,\n    auto_refunded_cents: refundedCents,\n    http_status: httpStatus,\n    raw_error: rawError\n  }\n}];"
+      },
+      "id": "a2020000-0002-4000-8000-000000000013",
+      "name": "Normalize Scene Poll State",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2820,
+        860
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Config — Script & Quality Tier').first().json;\nconst resolved = $input.all().map((i) => i.json).sort((a, b) => Number(a.scene_number) - Number(b.scene_number));\nconst expected = Number(resolved[0]?._expected_count || resolved.length);\n\nconst completed = resolved.filter((r) => r._state === 'done');\nconst failed = resolved.filter((r) => r._state === 'failed');\nconst timedOut = resolved.filter((r) => r._state === 'timeout');\n\nconst clips = completed.map((r, idx) => ({\n  scene_number: r.scene_number,\n  filename: `scene_${String(r.scene_number).padStart(2, '0')}.mp4`,\n  url: r.video_url,\n  keyframe_url: r.keyframe_url,\n  duration_sec: 5.0,\n  transition: idx === 0 ? 'cut' : 'fade'\n}));\n\nconst fmtSrt = (sec) => {\n  const ms = Math.round((sec % 1) * 1000).toString().padStart(3, '0');\n  const whole = Math.floor(sec);\n  const m = Math.floor(whole / 60).toString().padStart(2, '0');\n  const sc = (whole % 60).toString().padStart(2, '0');\n  return `00:${m}:${sc},${ms}`;\n};\n\nconst srtLines = completed.map((s, idx) => {\n  const startSec = idx * 4.6;\n  const endSec = startSec + 4.4;\n  return `${idx + 1}\\n${fmtSrt(startSec)} --> ${fmtSrt(endSec)}\\n${s.caption}`;\n}).join('\\n\\n');\n\nconst concatTxt = clips.map((c) => `file '${c.filename}'`).join('\\n');\n\nreturn [{\n  json: {\n    workflow_version: 'v238.1',\n    short_title: cfg.short_title,\n    expected_scenes: expected,\n    resolved_scenes: resolved.length,\n    integrity_ok: resolved.length === expected,\n    estimated_generation_eur: cfg.video_tier === 'economy_muse' ? 0.76 : 1.16,\n    clips,\n    subtitles_srt: srtLines,\n    local_ffmpeg_recipe: {\n      concat_list_txt: concatTxt,\n      command: 'ffmpeg -f concat -safe 0 -i concat.txt -c:v libx264 -pix_fmt yuv420p -c:a aac short_9x16_final.mp4'\n    },\n    failed_auto_refunded: failed.map((f) => ({\n      scene_number: f.scene_number,\n      job_id: f.job_id,\n      auto_refunded_cents: Number(f.auto_refunded_cents || 0),\n      error: f.raw_error\n    })),\n    timed_out_resume_required: timedOut.map((t) => ({\n      scene_number: t.scene_number,\n      job_id: t.job_id,\n      manual_check_url: `https://filou.dev/v1/videos/${encodeURIComponent(t.job_id)}`,\n      note: t.raw_error\n    }))\n  }\n}];"
+      },
+      "id": "a2020000-0002-4000-8000-000000000014",
+      "name": "Build Ordered Playlist & Local FFmpeg Recipe",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1900,
+        480
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Test Trigger": {
+      "main": [
+        [
+          {
+            "node": "Config — Script & Quality Tier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config — Script & Quality Tier": {
+      "main": [
+        [
+          {
+            "node": "Split Script into 4 Vertical 9:16 Scenes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Script into 4 Vertical 9:16 Scenes": {
+      "main": [
+        [
+          {
+            "node": "Generate 9:16 Keyframe (Nano Banana 3 · €0.04)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate 9:16 Keyframe (Nano Banana 3 · €0.04)": {
+      "main": [
+        [
+          {
+            "node": "Animate Scene (Muse Video 2 / Omni 1.2 Flash)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Animate Scene (Muse Video 2 / Omni 1.2 Flash)": {
+      "main": [
+        [
+          {
+            "node": "Seed Scene Poll Queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seed Scene Poll Queue": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Scene Jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Scene Jobs": {
+      "main": [
+        [
+          {
+            "node": "Build Ordered Playlist & Local FFmpeg Recipe",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Init Per-Scene Deadline (10 min)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Init Per-Scene Deadline (10 min)": {
+      "main": [
+        [
+          {
+            "node": "IF Scene Still Pending",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF Scene Still Pending": {
+      "main": [
+        [
+          {
+            "node": "Wait 5s (Scene Poll)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Scene Jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 5s (Scene Poll)": {
+      "main": [
+        [
+          {
+            "node": "Poll Scene Video Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Poll Scene Video Status": {
+      "main": [
+        [
+          {
+            "node": "Normalize Scene Poll State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Scene Poll State": {
+      "main": [
+        [
+          {
+            "node": "IF Scene Still Pending",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "filouPricingVersion": "v238.1",
+    "filouEdition": "creator-hub-header-auth"
+  },
+  "tags": [
+    {
+      "name": "filou"
+    },
+    {
+      "name": "youtube-shorts"
+    },
+    {
+      "name": "faceless-video"
+    },
+    {
+      "name": "nano-banana-3"
+    }
+  ]
+}

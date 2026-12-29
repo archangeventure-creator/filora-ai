@@ -1,0 +1,43 @@
+{
+  "name": "listModels",
+  "label": "List All Live Filou.dev Models (EUR)",
+  "description": "Dynamically fetches all 35 live Photo (1K–8K), Vector .SVG, and Video (480p–4K) models with real-time EUR pricing and discount percentages from GET https://filou.dev/v1/models.",
+  "communication": {
+    "url": "/v1/models",
+    "method": "GET",
+    "headers": {
+      "Accept": "application/json",
+      "User-Agent": "Make-Filou-CustomApp/1.1.0 (+https://filou.dev)"
+    },
+    "response": {
+      "iterate": "{{body.data}}",
+      "condition": "{{!parameters.category || parameters.category = 'all' || item.category = parameters.category}}",
+      "output": {
+        "label": "{{item.name}} [{{item.id}}] — {{if(item.category = 'video'; ifempty(get(item.pricing_tiers; item.default_resolution + '.clip_5s_eur'); ifempty(get(item.pricing_tiers; item.default_resolution + '.unit_eur'); 'live')); ifempty(get(item.pricing_tiers; item.default_resolution + '.unit_eur'); 'live'))}} EUR ({{item.default_resolution}}{{if(item.max_discount_vs_public_pct > 0; ', -' + item.max_discount_vs_public_pct + '%'; '')}})",
+        "value": "{{item.id}}"
+      }
+    }
+  },
+  "parameters": [
+    {
+      "name": "category",
+      "type": "select",
+      "label": "Model Category",
+      "default": "all",
+      "options": [
+        {
+          "label": "All 35 Models (Image, SVG & Video)",
+          "value": "all"
+        },
+        {
+          "label": "Image & Vector .SVG Models (17 models)",
+          "value": "image"
+        },
+        {
+          "label": "Video Generation Models (18 models)",
+          "value": "video"
+        }
+      ]
+    }
+  ]
+}

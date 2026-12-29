@@ -1,0 +1,206 @@
+{
+  "name": "generateVideo",
+  "label": "Generate Video (Async — 480p to 4K)",
+  "description": "Submits an asynchronous Text-to-Video or Image-to-Video job across 18 models (Meta Muse Video 2 from €0.15/5s, Gemini Omni 1.2 Flash 1080p €0.25/5s, Kling 4.5 Portrait Pro €0.95/5s, Seedance 2.6 4K) with required Idempotency-Key. Pair with 'Get Video Job Status' after a Make Sleep module.",
+  "type": "action",
+  "connection": "filou-api-key",
+  "communication": {
+    "url": "/v1/videos/generations",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json",
+      "Idempotency-Key": "{{trim(parameters.idempotency_key)}}"
+    },
+    "body": {
+      "model": "{{parameters.model}}",
+      "prompt": "{{parameters.prompt}}",
+      "resolution": "{{ifempty(parameters.resolution; '1080p')}}",
+      "duration": "{{if(parameters.duration != null; parameters.duration; 5)}}",
+      "aspect_ratio": "{{ifempty(parameters.aspect_ratio; '16:9')}}",
+      "image_url": "{{parameters.image_url}}",
+      "end_image_url": "{{parameters.end_image_url}}",
+      "generate_audio": "{{if(parameters.generate_audio != null; parameters.generate_audio; true)}}",
+      "max_cost_cents": "{{parameters.max_cost_cents}}",
+      "expected_pricing_version": "{{parameters.expected_pricing_version}}"
+    },
+    "response": {
+      "valid": "{{body.ok = true}}",
+      "output": {
+        "ok": "{{body.ok}}",
+        "sandbox": "{{if(body.sandbox = true; true; false)}}",
+        "job_id": "{{ifempty(body.job_id; body.id)}}",
+        "status": "{{body.status}}",
+        "model": "{{body.model}}",
+        "resolution": "{{body.resolution}}",
+        "duration": "{{body.duration}}",
+        "aspect_ratio": "{{body.aspect_ratio}}",
+        "cost_cents": "{{if(body.cost_cents != null; body.cost_cents; 0)}}",
+        "cost_eur": "{{if(body.cost_cents != null; body.cost_cents / 100; 0)}}",
+        "production_cost_cents": "{{if(body.production_cost_cents != null; body.production_cost_cents; if(body.cost_cents != null; body.cost_cents; 0))}}",
+        "remaining_balance_cents": "{{body.remaining_balance_cents}}",
+        "remaining_balance_eur": "{{if(body.remaining_balance_cents != null; body.remaining_balance_cents / 100; null)}}",
+        "auto_refunded_cents": "{{if(body.auto_refunded_cents != null; body.auto_refunded_cents; 0)}}",
+        "auto_refunded_eur": "{{if(body.auto_refunded_cents != null; body.auto_refunded_cents / 100; 0)}}",
+        "poll_after_seconds": "{{if(body.poll_after_seconds != null; body.poll_after_seconds; 10)}}",
+        "poll_url": "{{body.poll_url}}",
+        "request_id": "{{body.request_id}}"
+      }
+    }
+  },
+  "expect": [
+    {
+      "name": "model",
+      "type": "select",
+      "label": "Video Model",
+      "required": true,
+      "mappable": true,
+      "default": "gemini-omni-1.2-flash",
+      "options": "rpc://listVideoModels",
+      "help": "Choose from 18 live EUR video models (e.g., `muse-video-2` 720p €0.15/5s, `gemini-omni-1.2-flash` 1080p €0.25/5s, `kling-4.5` 1080p €0.95/5s, `seedance-2.6` 4K €3.30/5s). Mappable in case of temporary RPC latency."
+    },
+    {
+      "name": "prompt",
+      "type": "text",
+      "label": "Motion / Scene Prompt",
+      "required": true,
+      "help": "Describe the camera motion, subject action, lighting, and atmosphere."
+    },
+    {
+      "name": "idempotency_key",
+      "type": "text",
+      "label": "Idempotency Key (Required — Retry Protection)",
+      "required": true,
+      "validate": {
+        "min": 6,
+        "max": 128
+      },
+      "help": "Unique deterministic key per logical clip so retries never submit duplicate paid video jobs. Map a stable source ID such as `filou-vid-{{1.id}}-v1` (bump to `-v2` to intentionally regenerate)."
+    },
+    {
+      "name": "resolution",
+      "type": "select",
+      "label": "Resolution",
+      "required": false,
+      "default": "1080p",
+      "options": [
+        { "label": "480p (Fast / Draft)", "value": "480p" },
+        { "label": "720p HD", "value": "720p" },
+        { "label": "768p (MiniMax H3)", "value": "768p" },
+        { "label": "1080p Full HD (Recommended)", "value": "1080p" },
+        { "label": "2K QHD (PixVerse V7 / MiniMax H3)", "value": "2k" },
+        { "label": "4K UHD (Omni 1.2 / Kling 4.0 / Seedance 2.6 / HappyWan Prime)", "value": "4k" }
+      ]
+    },
+    {
+      "name": "duration",
+      "type": "uinteger",
+      "label": "Duration (Seconds)",
+      "required": false,
+      "default": 5,
+      "validate": {
+        "min": 2,
+        "max": 30
+      },
+      "help": "Clip duration in seconds (typically 5 s or 8 s; model-dependent range 2–30 s)."
+    },
+    {
+      "name": "aspect_ratio",
+      "type": "select",
+      "label": "Aspect Ratio",
+      "required": false,
+      "default": "16:9",
+      "options": [
+        { "label": "16:9 (Landscape / YouTube / TV)", "value": "16:9" },
+        { "label": "9:16 (Vertical / TikTok / Reels / Shorts)", "value": "9:16" },
+        { "label": "1:1 (Square / Social Feed)", "value": "1:1" },
+        { "label": "4:3 (Classic)", "value": "4:3" },
+        { "label": "3:4 (Portrait)", "value": "3:4" }
+      ]
+    },
+    {
+      "name": "image_url",
+      "type": "url",
+      "label": "Start Keyframe Image URL (Optional Image-to-Video)",
+      "required": false,
+      "help": "Optional HTTPS URL of the first frame to animate (Image-to-Video)."
+    },
+    {
+      "name": "end_image_url",
+      "type": "url",
+      "label": "End Keyframe Image URL (Optional Transition)",
+      "required": false,
+      "advanced": true,
+      "help": "Optional HTTPS URL of the final frame for First-to-Last-Frame transitions on supported models."
+    },
+    {
+      "name": "generate_audio",
+      "type": "boolean",
+      "label": "Generate Native Audio",
+      "required": false,
+      "default": true,
+      "help": "Enable native ambient audio / SFX on supported video models."
+    },
+    {
+      "name": "max_cost_cents",
+      "type": "uinteger",
+      "label": "Max Cost Ceiling (EUR Cents)",
+      "required": false,
+      "default": 150,
+      "validate": {
+        "min": 1
+      },
+      "help": "Budget safety guard in EUR cents (e.g. `150` = €1.50 max; minimum 1). Aborts with HTTP 409 and €0.00 debited if live price exceeds this cap."
+    },
+    {
+      "name": "expected_pricing_version",
+      "type": "uinteger",
+      "label": "Expected Pricing Version (Optional Quote Lock)",
+      "required": false,
+      "advanced": true,
+      "validate": {
+        "min": 1
+      },
+      "help": "Optional `pricing_version` from GET /v1/models to lock tariffs against HTTP 409 drift."
+    }
+  ],
+  "interface": [
+    { "name": "ok", "type": "boolean", "label": "Accepted" },
+    { "name": "sandbox", "type": "boolean", "label": "Sandbox Mode (€0)" },
+    { "name": "job_id", "type": "text", "label": "Video Job ID" },
+    { "name": "status", "type": "text", "label": "Initial Status" },
+    { "name": "model", "type": "text", "label": "Model Used" },
+    { "name": "resolution", "type": "text", "label": "Resolution" },
+    { "name": "duration", "type": "uinteger", "label": "Duration (Seconds)" },
+    { "name": "aspect_ratio", "type": "text", "label": "Aspect Ratio" },
+    { "name": "cost_cents", "type": "uinteger", "label": "Debited Cost (EUR Cents)" },
+    { "name": "cost_eur", "type": "number", "label": "Debited Cost (EUR)" },
+    { "name": "production_cost_cents", "type": "uinteger", "label": "Production Cost (EUR Cents)" },
+    { "name": "remaining_balance_cents", "type": "uinteger", "label": "Remaining Balance (EUR Cents)" },
+    { "name": "remaining_balance_eur", "type": "number", "label": "Remaining Balance (EUR)" },
+    { "name": "auto_refunded_cents", "type": "uinteger", "label": "Auto-Refunded (EUR Cents)" },
+    { "name": "auto_refunded_eur", "type": "number", "label": "Auto-Refunded (EUR)" },
+    { "name": "poll_after_seconds", "type": "uinteger", "label": "Recommended Poll Wait (Seconds)" },
+    { "name": "poll_url", "type": "url", "label": "Status Poll URL" },
+    { "name": "request_id", "type": "text", "label": "Request ID" }
+  ],
+  "samples": {
+    "ok": true,
+    "sandbox": true,
+    "job_id": "fjob_sandbox_v1vid_geminiomni12flash_0001",
+    "status": "in_progress",
+    "model": "gemini-omni-1.2-flash",
+    "resolution": "1080p",
+    "duration": 5,
+    "aspect_ratio": "16:9",
+    "cost_cents": 0,
+    "cost_eur": 0,
+    "production_cost_cents": 25,
+    "remaining_balance_cents": 2500,
+    "remaining_balance_eur": 25,
+    "auto_refunded_cents": 0,
+    "auto_refunded_eur": 0,
+    "poll_after_seconds": 1,
+    "poll_url": "https://filou.dev/v1/videos/fjob_sandbox_v1vid_geminiomni12flash_0001",
+    "request_id": "fjob_sandbox_v1vid_geminiomni12flash_0001"
+  }
+}

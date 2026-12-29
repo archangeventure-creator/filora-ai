@@ -1,0 +1,277 @@
+{
+  "name": "Filou.dev — Real Estate Listing Photos to 16:9 1080p Video Tour (€0.25/Shot)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Real Estate Listing Photos -> Smooth 16:9 Full HD Video Tour\n\n**100% Native n8n Nodes + [Filou.dev](https://filou.dev/en/) (`gemini-omni-1.2-flash` · `v238.1`, VAT n/a art. 293 B CGI)**\n\n### Unit Economics for Real Estate Agencies\n- Model: **`gemini-omni-1.2-flash`** (`16:9`, `1080p`, `5s`)\n- Price per architectural room shot: **€0.25**\n- Complete 4-room property tour (20s Full HD 1080p): **€1.00 total**\n- Built-in `retryOnFail: false` on POSTs, sanitized `Idempotency-Key`, `max_cost_cents: 30`, bounded `SplitInBatches` v3 polling (10-min per-shot deadline), and `auto_refunded_cents`.\n- Outputs an ordered 16:9 clip playlist + ready-to-run **local FFmpeg stitch recipe**.\n\n### Free €0 Sandbox Test & Production Switch\nRuns immediately with Filou's public non-secret Sandbox header (`fk_test_filora_sandbox_000000000000000000000000`).\nProduction: **1.** Delete the manual `Authorization` header on each Filou HTTP node. **2.** Select **Header Auth Credential** (`Authorization: Bearer <YOUR_FILOU_LIVE_KEY>`). **3.** Test 1 room first.\nPrepaid packs: `WELCOME_DESKTOP` (€10 -> €13) · `PILOTE50` (€50 -> €60) at [filou.dev/partenaires/](https://filou.dev/partenaires/).",
+        "height": 480,
+        "width": 580,
+        "color": 2
+      },
+      "id": "a5050000-0005-4000-8000-000000000001",
+      "name": "Sticky Note — Real Estate Tour Cost (€1.00)",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [80, 20]
+    },
+    {
+      "parameters": {},
+      "id": "a5050000-0005-4000-8000-000000000002",
+      "name": "Manual Test Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [100, 600]
+    },
+    {
+      "parameters": {
+        "jsCode": "const runId = String($execution.id || 'immo-tour-001').replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 48);\n\nconst listing = {\n  property_ref: 'CAEN-VILLA-2027',\n  headline: 'Villa Lumiere — 185 m2 · €540,000',\n  rooms: [\n    {\n      room_id: '01_living_room',\n      label: 'Sunlit Open-Plan Living Room',\n      photo_url: 'https://filora.studio/assets/images/filora-studio-preview-poster.webp',\n      camera_prompt: 'Smooth gimbal real-estate walkthrough gliding gently forward into the sunlit open-plan living room, natural daylight shifting softly across oak floors, strictly preserve architecture and furniture unchanged, horizontal 16:9.'\n    },\n    {\n      room_id: '02_kitchen',\n      label: 'Architectural Chef Kitchen',\n      photo_url: 'https://filora.studio/assets/images/filora-studio-preview-poster.webp',\n      camera_prompt: 'Steady slow horizontal slider pan across the modern kitchen island, warm daylight reflections on stone countertops, strictly preserve interior unchanged, horizontal 16:9.'\n    },\n    {\n      room_id: '03_terrace',\n      label: 'South-Facing Garden Terrace',\n      photo_url: 'https://filora.studio/assets/images/filora-studio-preview-poster.webp',\n      camera_prompt: 'Smooth cinematic forward glide across the landscaped garden terrace, subtle gentle breeze in surrounding greenery, crisp architectural lighting, strictly preserve house exterior unchanged, horizontal 16:9.'\n    },\n    {\n      room_id: '04_master_suite',\n      label: 'Master Suite & Balcony View',\n      photo_url: 'https://filora.studio/assets/images/filora-studio-preview-poster.webp',\n      camera_prompt: 'Gentle slow architectural push-in inside the bright master bedroom toward wide French doors, soft natural morning light, strictly preserve walls and decor unchanged, horizontal 16:9.'\n    }\n  ]\n};\n\nreturn listing.rooms.map((r) => {\n  if (!String(r.photo_url).startsWith('https://')) {\n    throw new Error(`Invalid non-HTTPS photo_url for room ${r.room_id}`);\n  }\n  return {\n    json: {\n      ...r,\n      property_ref: listing.property_ref,\n      headline: listing.headline,\n      run_id: runId,\n      idempotency_key: `n8n-immo-${listing.property_ref}-${runId}-${r.room_id}`\n    }\n  };\n});"
+      },
+      "id": "a5050000-0005-4000-8000-000000000003",
+      "name": "Prepare 4 Listing Rooms (16:9)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [360, 600]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://filou.dev/v1/videos/generations",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer fk_test_filora_sandbox_000000000000000000000000"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "Filou-n8n-Template/1.0"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ $json.idempotency_key }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'gemini-omni-1.2-flash', prompt: $json.camera_prompt, image_url: $json.photo_url, resolution: '1080p', duration: 5, aspect_ratio: '16:9', generate_audio: false, max_cost_cents: 30 }) }}",
+        "options": {
+          "timeout": 90000
+        }
+      },
+      "id": "a5050000-0005-4000-8000-000000000004",
+      "name": "Animate Room Shot (Omni 1.2 Flash 1080p · €0.25)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [640, 600],
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "jsCode": "const rooms = $('Prepare 4 Listing Rooms (16:9)').all().map((i) => i.json);\nconst submitted = $input.all().map((i) => i.json);\nconst jobIdRe = /^[A-Za-z0-9_-]{1,128}$/;\n\nreturn submitted.map((res, i) => {\n  const rm = rooms[i] || {};\n  const jobId = String(res.id || res.job_id || '').trim();\n  const validId = jobIdRe.test(jobId);\n  const status = String(res.status ?? '').toLowerCase();\n  const immediateUrl = String(res.video_url || res.download_url || '');\n  let initialState = 'pending';\n  if (immediateUrl && (status === 'completed' || status === 'succeeded')) {\n    initialState = 'done';\n  } else if (!validId) {\n    initialState = 'failed';\n  }\n  return {\n    json: {\n      item_key: rm.room_id || `room_${i + 1}`,\n      room_label: rm.label || '',\n      property_ref: rm.property_ref || 'LISTING',\n      headline: rm.headline || 'Property Video Tour',\n      job_id: jobId,\n      _valid_job_id: validId,\n      _initial_state: initialState,\n      _expected_count: submitted.length,\n      sandbox: Boolean(res.sandbox),\n      submitted_cost_cents: Number(res.cost_cents || 0),\n      video_url: immediateUrl,\n      raw_error: validId ? null : 'Missing or invalid job_id'\n    }\n  };\n});"
+      },
+      "id": "a5050000-0005-4000-8000-000000000005",
+      "name": "Seed Room Poll Queue",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [900, 600]
+    },
+    {
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "id": "a5050000-0005-4000-8000-000000000006",
+      "name": "Loop Over Room Shots",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [1140, 600]
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nconst now = Date.now();\nreturn [{\n  json: {\n    ...item,\n    _state: item._initial_state || 'pending',\n    _started_ms: now,\n    _deadline_ms: now + 600000,\n    auto_refunded_cents: 0\n  }\n}];"
+      },
+      "id": "a5050000-0005-4000-8000-000000000007",
+      "name": "Init Per-Room Deadline (10 min)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1380, 720]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "re-pending",
+              "leftValue": "={{ $json._state === 'pending' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a5050000-0005-4000-8000-000000000008",
+      "name": "IF Room Shot Still Pending",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1620, 720]
+    },
+    {
+      "parameters": {
+        "amount": 5,
+        "unit": "seconds"
+      },
+      "id": "a5050000-0005-4000-8000-000000000009",
+      "name": "Wait 5s (Tour Poll)",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "webhookId": "b5050000-0005-4000-8000-000000000009",
+      "position": [1860, 840]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://filou.dev/v1/videos/{{ encodeURIComponent($json.job_id) }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer fk_test_filora_sandbox_000000000000000000000000"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "Filou-n8n-Template/1.0"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "a5050000-0005-4000-8000-000000000010",
+      "name": "Poll Room Shot Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [2100, 840],
+      "onError": "continueRegularOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "jsCode": "const meta = $('Init Per-Room Deadline (10 min)').first().json;\nconst resp = $input.first().json || {};\nconst httpStatus = Number(resp.statusCode || (resp.error ? 500 : 200));\nconst body = (resp.body && typeof resp.body === 'object') ? resp.body : resp;\nconst isTimedOut = Date.now() > Number(meta._deadline_ms);\n\nlet nextState = 'failed';\nlet statusLabel = String(body.status ?? '').toLowerCase();\nlet videoUrl = '';\nlet refundedCents = 0;\nlet rawError = null;\n\nif (httpStatus === 401 || httpStatus === 403 || httpStatus === 404) {\n  nextState = 'failed';\n  statusLabel = `http_${httpStatus}`;\n  rawError = `Non-retryable HTTP ${httpStatus} while polling job ${meta.job_id}`;\n} else if (httpStatus === 429 || httpStatus >= 500 || resp.error) {\n  nextState = isTimedOut ? 'timeout' : 'pending';\n  statusLabel = isTimedOut ? 'timeout' : `retryable_http_${httpStatus}`;\n  rawError = isTimedOut ? `Local poll deadline reached; check GET /v1/videos/${meta.job_id} manually.` : null;\n} else if (statusLabel === 'completed' || statusLabel === 'succeeded') {\n  nextState = 'done';\n  videoUrl = String(body.video_url || body.download_url || '');\n} else if (['failed', 'canceled', 'cancelled', 'error'].includes(statusLabel)) {\n  nextState = 'failed';\n  refundedCents = Number(body.auto_refunded_cents || body.refunded_cents || (body.auto_refunded ? meta.submitted_cost_cents : 0));\n  rawError = body.error || body.message || 'Room shot failed (auto-recredited by Filou.dev)';\n} else if (['in_progress', 'queued', 'pending', 'processing', 'starting', ''].includes(statusLabel)) {\n  nextState = isTimedOut ? 'timeout' : 'pending';\n  if (isTimedOut) {\n    statusLabel = 'timeout';\n    rawError = `Local poll timed out (NOT refunded). Resume via GET /v1/videos/${meta.job_id}.`;\n  }\n} else {\n  nextState = 'failed';\n  rawError = `Unexpected status '${statusLabel}'`;\n}\n\nreturn [{\n  json: {\n    ...meta,\n    _state: nextState,\n    status: statusLabel || nextState,\n    video_url: videoUrl,\n    auto_refunded_cents: refundedCents,\n    http_status: httpStatus,\n    raw_error: rawError\n  }\n}];"
+      },
+      "id": "a5050000-0005-4000-8000-000000000011",
+      "name": "Normalize Room Poll State",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [2340, 840]
+    },
+    {
+      "parameters": {
+        "jsCode": "const resolved = $input.all().map((i) => i.json).sort((a, b) => String(a.item_key).localeCompare(String(b.item_key)));\nconst expected = Number(resolved[0]?._expected_count || resolved.length);\n\nconst completed = resolved.filter((r) => r._state === 'done');\nconst failed = resolved.filter((r) => r._state === 'failed');\nconst timedOut = resolved.filter((r) => r._state === 'timeout');\n\nconst clips = completed.map((s, idx) => ({\n  room_id: s.item_key,\n  label: s.room_label,\n  filename: `${s.item_key}.mp4`,\n  url: s.video_url,\n  duration_sec: 5.0,\n  transition: idx === 0 ? 'cut' : 'fade'\n}));\n\nconst concatTxt = clips.map((c) => `file '${c.filename}'`).join('\\n');\n\nreturn [{\n  json: {\n    workflow_version: 'v238.1',\n    property_ref: resolved[0]?.property_ref || 'LISTING',\n    headline: resolved[0]?.headline || 'Property Video Tour',\n    expected_shots: expected,\n    resolved_shots: resolved.length,\n    integrity_ok: resolved.length === expected,\n    total_shots_ready: clips.length,\n    production_cost_eur: Number((clips.length * 0.25).toFixed(2)),\n    clips,\n    local_ffmpeg_recipe: {\n      concat_list_txt: concatTxt,\n      command: 'ffmpeg -f concat -safe 0 -i concat.txt -c:v libx264 -pix_fmt yuv420p -an property_tour_16x9_1080p.mp4'\n    },\n    failed_auto_refunded: failed.map((f) => ({\n      room_id: f.item_key,\n      job_id: f.job_id,\n      auto_refunded_cents: Number(f.auto_refunded_cents || 0),\n      error: f.raw_error\n    })),\n    timed_out_resume_required: timedOut.map((t) => ({\n      room_id: t.item_key,\n      job_id: t.job_id,\n      manual_check_url: `https://filou.dev/v1/videos/${encodeURIComponent(t.job_id)}`,\n      note: t.raw_error\n    }))\n  }\n}];"
+      },
+      "id": "a5050000-0005-4000-8000-000000000012",
+      "name": "Build 16:9 Tour Playlist & Local FFmpeg Recipe",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1420, 460]
+    }
+  ],
+  "connections": {
+    "Manual Test Trigger": {
+      "main": [
+        [{ "node": "Prepare 4 Listing Rooms (16:9)", "type": "main", "index": 0 }]
+      ]
+    },
+    "Prepare 4 Listing Rooms (16:9)": {
+      "main": [
+        [{ "node": "Animate Room Shot (Omni 1.2 Flash 1080p · €0.25)", "type": "main", "index": 0 }]
+      ]
+    },
+    "Animate Room Shot (Omni 1.2 Flash 1080p · €0.25)": {
+      "main": [
+        [{ "node": "Seed Room Poll Queue", "type": "main", "index": 0 }]
+      ]
+    },
+    "Seed Room Poll Queue": {
+      "main": [
+        [{ "node": "Loop Over Room Shots", "type": "main", "index": 0 }]
+      ]
+    },
+    "Loop Over Room Shots": {
+      "main": [
+        [{ "node": "Build 16:9 Tour Playlist & Local FFmpeg Recipe", "type": "main", "index": 0 }],
+        [{ "node": "Init Per-Room Deadline (10 min)", "type": "main", "index": 0 }]
+      ]
+    },
+    "Init Per-Room Deadline (10 min)": {
+      "main": [
+        [{ "node": "IF Room Shot Still Pending", "type": "main", "index": 0 }]
+      ]
+    },
+    "IF Room Shot Still Pending": {
+      "main": [
+        [{ "node": "Wait 5s (Tour Poll)", "type": "main", "index": 0 }],
+        [{ "node": "Loop Over Room Shots", "type": "main", "index": 0 }]
+      ]
+    },
+    "Wait 5s (Tour Poll)": {
+      "main": [
+        [{ "node": "Poll Room Shot Status", "type": "main", "index": 0 }]
+      ]
+    },
+    "Poll Room Shot Status": {
+      "main": [
+        [{ "node": "Normalize Room Poll State", "type": "main", "index": 0 }]
+      ]
+    },
+    "Normalize Room Poll State": {
+      "main": [
+        [{ "node": "IF Room Shot Still Pending", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "filouPricingVersion": "v238.1"
+  },
+  "tags": [
+    { "name": "filou" },
+    { "name": "real-estate" },
+    { "name": "video-tour" },
+    { "name": "gemini-omni" }
+  ]
+}

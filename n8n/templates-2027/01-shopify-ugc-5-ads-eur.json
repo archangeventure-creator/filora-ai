@@ -1,0 +1,352 @@
+{
+  "name": "Filou.dev — Shopify Product to 5 UGC 1080p Video Ads (v238.1 · EUR)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Shopify Product -> 5 Full HD 1080p UGC Video Ads (v238.1)\n\n**100% Native n8n Nodes + [Filou.dev](https://filou.dev/en/) (35 EUR Models, zero subscription)**\n\n### Live EUR Cost Breakdown (`v238.1`, VAT n/a art. 293 B CGI)\n- 1x Hero 4K Studio Shot (`gpt-image-2.6-sunburst`, 4K): **€0.07**\n- 4x High-Volume UGC Angles (`gemini-omni-1.2-flash`, 1080p, 5s @ €0.25): **€1.00**\n- 1x Hero Flagship Portrait Ad (`kling-4.5`, 1080p, 5s @ €0.95): **€0.95**\n- **Total for 5 ready-to-run 1080p UGC ads:** **€2.02**\n\n### Instant €0 Sandbox Test\nPre-configured with Filou's **public, non-secret €0 Sandbox header** (`fk_test_filora_sandbox_000000000000000000000000`) — click **Test workflow** immediately (€0.00 charged).\n\n### Switch to Production (3 Steps — Avoid Dual Auth Headers)\n1. Delete the manual `Authorization` header on each Filou HTTP node.\n2. Select **Authentication -> Generic Credential Type -> Header Auth** (`Authorization: Bearer <YOUR_FILOU_LIVE_KEY>`).\n3. Test 1 item first. Get your prepaid key at [filou.dev/en/](https://filou.dev/en/) (`WELCOME_DESKTOP`: €10 -> €13 · `PILOTE50`: €50 -> €60 at [filou.dev/partenaires/](https://filou.dev/partenaires/)).\n\n### Built-In Safeguards\n- Zero secrets in item `$json` or environment variables (n8n 2.x & Cloud safe) · `User-Agent: Filou-n8n-Template/1.0`\n- `retryOnFail: false` + sanitized `Idempotency-Key` + `max_cost_cents` on every paid POST\n- Bounded per-item polling loop (`SplitInBatches` v3 + 10-min per-item deadline + `auto_refunded_cents`)\n- **Privacy**: Sends product catalog data only (zero customer PII). Enable n8n execution pruning.",
+        "height": 540,
+        "width": 580,
+        "color": 4
+      },
+      "id": "a1010000-0001-4000-8000-000000000001",
+      "name": "Sticky Note — Overview & v238.1 Cost",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [80, 20]
+    },
+    {
+      "parameters": {},
+      "id": "a1010000-0001-4000-8000-000000000002",
+      "name": "Manual Test Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [100, 640]
+    },
+    {
+      "parameters": {
+        "topic": "products/create"
+      },
+      "id": "a1010000-0001-4000-8000-000000000003",
+      "name": "Shopify New Product (Enable in Prod)",
+      "type": "n8n-nodes-base.shopifyTrigger",
+      "typeVersion": 1,
+      "position": [100, 820],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first()?.json || {};\nconst cleanSlug = (v, fb) => String(v || fb).replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 48) || fb;\nconst stripHtml = (html) => String(html || '').replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim().slice(0, 400);\n\nconst productId = cleanSlug(raw.id, 'sku-lumina-serum-2027');\nconst runId = cleanSlug($execution.id, 'run-sandbox-001');\nconst productTitle = stripHtml(raw.title || 'Lumina Botanical Vitamin C Serum 30ml').slice(0, 140);\nconst productUsp = stripHtml(raw.body_html || 'Cold-pressed French botanical glow serum in frosted amber dropper bottle');\n\nconst candidateImg = String(raw.image?.src || 'https://filora.studio/assets/images/filora-studio-preview-poster.webp').trim();\nif (!candidateImg.startsWith('https://')) {\n  throw new Error('product_image_url must use https:// (refusing insecure URL).');\n}\n\nreturn [{\n  json: {\n    product_id: productId,\n    run_id: runId,\n    product_title: productTitle,\n    product_usp: productUsp,\n    product_image_url: candidateImg,\n    hero_idempotency_key: `n8n-shopify-hero-${productId}-${runId}`\n  }\n}];"
+      },
+      "id": "a1010000-0001-4000-8000-000000000004",
+      "name": "Sanitize Product Brief & Budget Config",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [360, 700]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://filou.dev/v1/images/generations",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer fk_test_filora_sandbox_000000000000000000000000"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "Filou-n8n-Template/1.0"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ $json.hero_idempotency_key }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'gpt-image-2.6-sunburst', prompt: 'Luxury sunlit skincare product photography of ' + $json.product_title + ' (' + $json.product_usp + ') resting on warm French limestone with morning water droplets, sharp label detail, vertical 9:16 editorial composition.', resolution: '4k', aspect_ratio: '9:16', image_urls: [$json.product_image_url], max_cost_cents: 10 }) }}",
+        "options": {
+          "timeout": 90000
+        }
+      },
+      "id": "a1010000-0001-4000-8000-000000000005",
+      "name": "Generate 4K Hero Still (Sunburst 2.6 · €0.07)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [620, 700],
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Sanitize Product Brief & Budget Config').first().json;\nconst hero = $input.first().json;\nconst heroUrl = (hero.data && hero.data[0] && hero.data[0].url) ? hero.data[0].url : cfg.product_image_url;\n\nconst angles = [\n  {\n    angle_id: 'ad_01_hero_kling45',\n    hook: 'Hero Macro Luxury Reveal',\n    model: 'kling-4.5',\n    resolution: '1080p',\n    duration: 5,\n    aspect_ratio: '9:16',\n    max_cost_cents: 105,\n    expected_eur: 0.95,\n    prompt: `Cinematic macro UGC hero commercial of ${cfg.product_title}, gentle natural hand entering frame to tilt the frosted bottle into warm golden sunlight, realistic glass reflections, soft studio ambience, vertical 9:16.`\n  },\n  {\n    angle_id: 'ad_02_omni_morning_ritual',\n    hook: 'Morning Sunlight Routine',\n    model: 'gemini-omni-1.2-flash',\n    resolution: '1080p',\n    duration: 5,\n    aspect_ratio: '9:16',\n    max_cost_cents: 30,\n    expected_eur: 0.25,\n    prompt: `Authentic UGC vertical video of ${cfg.product_title} on a bright travertine vanity, smooth slow push-in camera motion, shimmering sunlit water caustics, clean natural sound, vertical 9:16.`\n  },\n  {\n    angle_id: 'ad_03_omni_texture_drop',\n    hook: 'Texture & Dropper Detail',\n    model: 'gemini-omni-1.2-flash',\n    resolution: '1080p',\n    duration: 5,\n    aspect_ratio: '9:16',\n    max_cost_cents: 30,\n    expected_eur: 0.25,\n    prompt: `Close-up commercial beauty shot of ${cfg.product_title}, subtle orbital camera glide showing silky golden droplets catching daylight, calm spa foley audio, vertical 9:16.`\n  },\n  {\n    angle_id: 'ad_04_omni_lifestyle_desk',\n    hook: 'Aesthetic Minimalist Shelf',\n    model: 'gemini-omni-1.2-flash',\n    resolution: '1080p',\n    duration: 5,\n    aspect_ratio: '9:16',\n    max_cost_cents: 30,\n    expected_eur: 0.25,\n    prompt: `Minimalist Parisian apartment morning breeze moving linen curtain shadows softly over ${cfg.product_title}, gentle dolly zoom-in, warm cinematic lighting, vertical 9:16.`\n  },\n  {\n    angle_id: 'ad_05_omni_cta_packshot',\n    hook: 'Clean Performance Packshot',\n    model: 'gemini-omni-1.2-flash',\n    resolution: '1080p',\n    duration: 5,\n    aspect_ratio: '9:16',\n    max_cost_cents: 30,\n    expected_eur: 0.25,\n    prompt: `Crisp high-converting e-commerce packshot animation of ${cfg.product_title} centered on sunlit stone pedestal, steady slow vertical tilt-up, subtle sparkling highlights, vertical 9:16.`\n  }\n];\n\nreturn angles.map((a) => ({\n  json: {\n    ...a,\n    product_id: cfg.product_id,\n    product_title: cfg.product_title,\n    hero_image_url: heroUrl,\n    hero_cost_cents: Number(hero.cost_cents || 0),\n    idempotency_key: `n8n-ugc-${cfg.product_id}-${cfg.run_id}-${a.angle_id}`\n  }\n}));"
+      },
+      "id": "a1010000-0001-4000-8000-000000000006",
+      "name": "Build 5 UGC Ad Angles (4x Omni + 1x Kling 4.5)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [880, 700]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://filou.dev/v1/videos/generations",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer fk_test_filora_sandbox_000000000000000000000000"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "Filou-n8n-Template/1.0"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ $json.idempotency_key }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: $json.model, prompt: $json.prompt, image_url: $json.hero_image_url, resolution: $json.resolution, duration: $json.duration, aspect_ratio: $json.aspect_ratio, generate_audio: true, max_cost_cents: $json.max_cost_cents }) }}",
+        "options": {
+          "timeout": 90000
+        }
+      },
+      "id": "a1010000-0001-4000-8000-000000000007",
+      "name": "Submit Video Ad Job (Filou /v1)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1140, 700],
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "jsCode": "const sources = $('Build 5 UGC Ad Angles (4x Omni + 1x Kling 4.5)').all().map((i) => i.json);\nconst submitted = $input.all().map((i) => i.json);\nconst jobIdRe = /^[A-Za-z0-9_-]{1,128}$/;\n\nreturn submitted.map((res, i) => {\n  const meta = sources[i] || {};\n  const jobId = String(res.id || res.job_id || '').trim();\n  const validId = jobIdRe.test(jobId);\n  const status = String(res.status ?? '').toLowerCase();\n  const immediateUrl = String(res.video_url || res.download_url || '');\n  let initialState = 'pending';\n  if (immediateUrl && (status === 'completed' || status === 'succeeded')) {\n    initialState = 'done';\n  } else if (!validId) {\n    initialState = 'failed';\n  }\n  return {\n    json: {\n      item_key: meta.angle_id || `ad_${i + 1}`,\n      hook: meta.hook || '',\n      model: meta.model || res.model || '',\n      expected_eur: Number(meta.expected_eur || 0),\n      job_id: jobId,\n      _valid_job_id: validId,\n      _initial_state: initialState,\n      _expected_count: submitted.length,\n      sandbox: Boolean(res.sandbox),\n      submitted_cost_cents: Number(res.cost_cents || 0),\n      video_url: immediateUrl,\n      raw_error: validId ? null : 'Missing or invalid job_id returned by submit endpoint'\n    }\n  };\n});"
+      },
+      "id": "a1010000-0001-4000-8000-000000000008",
+      "name": "Seed Poll Queue (Validate Job IDs)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1380, 700]
+    },
+    {
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "id": "a1010000-0001-4000-8000-000000000009",
+      "name": "Loop Over Video Jobs",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [1620, 700]
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nconst now = Date.now();\nreturn [{\n  json: {\n    ...item,\n    _state: item._initial_state || 'pending',\n    _started_ms: now,\n    _deadline_ms: now + 600000,\n    auto_refunded_cents: 0\n  }\n}];"
+      },
+      "id": "a1010000-0001-4000-8000-000000000010",
+      "name": "Init Per-Item Deadline (10 min)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1860, 820]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-pending",
+              "leftValue": "={{ $json._state === 'pending' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a1010000-0001-4000-8000-000000000011",
+      "name": "IF Still Pending",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [2100, 820]
+    },
+    {
+      "parameters": {
+        "amount": 5,
+        "unit": "seconds"
+      },
+      "id": "a1010000-0001-4000-8000-000000000012",
+      "name": "Wait 5s Before Poll",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "webhookId": "b1010000-0001-4000-8000-000000000012",
+      "position": [2340, 940]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://filou.dev/v1/videos/{{ encodeURIComponent($json.job_id) }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer fk_test_filora_sandbox_000000000000000000000000"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "Filou-n8n-Template/1.0"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "a1010000-0001-4000-8000-000000000013",
+      "name": "Poll Video Job Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [2580, 940],
+      "onError": "continueRegularOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "jsCode": "const meta = $('Init Per-Item Deadline (10 min)').first().json;\nconst resp = $input.first().json || {};\nconst httpStatus = Number(resp.statusCode || (resp.error ? 500 : 200));\nconst body = (resp.body && typeof resp.body === 'object') ? resp.body : resp;\nconst isTimedOut = Date.now() > Number(meta._deadline_ms);\n\nlet nextState = 'failed';\nlet statusLabel = String(body.status ?? '').toLowerCase();\nlet videoUrl = '';\nlet refundedCents = 0;\nlet rawError = null;\n\nif (httpStatus === 401 || httpStatus === 403 || httpStatus === 404) {\n  nextState = 'failed';\n  statusLabel = `http_${httpStatus}`;\n  rawError = `Non-retryable HTTP ${httpStatus} while polling job ${meta.job_id}`;\n} else if (httpStatus === 429 || httpStatus >= 500 || resp.error) {\n  nextState = isTimedOut ? 'timeout' : 'pending';\n  statusLabel = isTimedOut ? 'timeout' : `retryable_http_${httpStatus}`;\n  rawError = isTimedOut ? `Local poll deadline reached (HTTP ${httpStatus}); check GET /v1/videos/${meta.job_id} manually (do NOT resubmit)` : null;\n} else if (statusLabel === 'completed' || statusLabel === 'succeeded') {\n  nextState = 'done';\n  videoUrl = String(body.video_url || body.download_url || '');\n} else if (['failed', 'canceled', 'cancelled', 'error'].includes(statusLabel)) {\n  nextState = 'failed';\n  refundedCents = Number(body.auto_refunded_cents || body.refunded_cents || (body.auto_refunded ? meta.submitted_cost_cents : 0));\n  rawError = body.error || body.message || 'Upstream render failure (auto-recredited by Filou.dev)';\n} else if (['in_progress', 'queued', 'pending', 'processing', 'starting', ''].includes(statusLabel)) {\n  nextState = isTimedOut ? 'timeout' : 'pending';\n  if (isTimedOut) {\n    statusLabel = 'timeout';\n    rawError = `Local poll timed out (NOT refunded — job may still finish). Check GET /v1/videos/${meta.job_id} manually.`;\n  }\n} else {\n  nextState = 'failed';\n  rawError = `Unexpected terminal status '${statusLabel}'`;\n}\n\nreturn [{\n  json: {\n    ...meta,\n    _state: nextState,\n    status: statusLabel || nextState,\n    video_url: videoUrl,\n    auto_refunded_cents: refundedCents,\n    http_status: httpStatus,\n    raw_error: rawError\n  }\n}];"
+      },
+      "id": "a1010000-0001-4000-8000-000000000014",
+      "name": "Normalize Poll State",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [2820, 940]
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Sanitize Product Brief & Budget Config').first().json;\nconst resolved = $input.all().map((i) => i.json);\nconst expected = Number(resolved[0]?._expected_count || resolved.length);\n\nconst byKey = [...resolved].sort((a, b) => String(a.item_key).localeCompare(String(b.item_key)));\nconst completed = byKey.filter((x) => x._state === 'done').map((d) => ({\n  angle_id: d.item_key,\n  hook: d.hook,\n  model: d.model,\n  job_id: d.job_id,\n  status: d.status,\n  video_url: d.video_url,\n  sandbox: Boolean(d.sandbox),\n  cost_cents: Number(d.submitted_cost_cents || 0)\n}));\nconst failedAutoRefunded = byKey.filter((x) => x._state === 'failed').map((d) => ({\n  angle_id: d.item_key,\n  job_id: d.job_id,\n  status: 'failed_auto_refunded',\n  auto_refunded_cents: Number(d.auto_refunded_cents || 0),\n  auto_refunded_eur: Number((Number(d.auto_refunded_cents || 0) / 100).toFixed(2)),\n  error: d.raw_error\n}));\nconst timedOut = byKey.filter((x) => x._state === 'timeout').map((d) => ({\n  angle_id: d.item_key,\n  job_id: d.job_id,\n  status: 'local_poll_timeout',\n  manual_check_url: `https://filou.dev/v1/videos/${encodeURIComponent(d.job_id)}`,\n  note: d.raw_error\n}));\n\nreturn [{\n  json: {\n    workflow_version: 'v238.1',\n    product_id: cfg.product_id,\n    product_title: cfg.product_title,\n    expected_ads: expected,\n    resolved_ads: byKey.length,\n    integrity_ok: byKey.length === expected,\n    total_ads_ready: completed.length,\n    total_failed: failedAutoRefunded.length,\n    total_timed_out: timedOut.length,\n    production_reference_cost_eur: 2.02,\n    ads: completed,\n    failed_auto_refunded: failedAutoRefunded,\n    timed_out_resume_required: timedOut\n  }\n}];"
+      },
+      "id": "a1010000-0001-4000-8000-000000000015",
+      "name": "Compile 5 UGC Ads Campaign Bundle",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1900, 560]
+    }
+  ],
+  "connections": {
+    "Manual Test Trigger": {
+      "main": [
+        [{ "node": "Sanitize Product Brief & Budget Config", "type": "main", "index": 0 }]
+      ]
+    },
+    "Shopify New Product (Enable in Prod)": {
+      "main": [
+        [{ "node": "Sanitize Product Brief & Budget Config", "type": "main", "index": 0 }]
+      ]
+    },
+    "Sanitize Product Brief & Budget Config": {
+      "main": [
+        [{ "node": "Generate 4K Hero Still (Sunburst 2.6 · €0.07)", "type": "main", "index": 0 }]
+      ]
+    },
+    "Generate 4K Hero Still (Sunburst 2.6 · €0.07)": {
+      "main": [
+        [{ "node": "Build 5 UGC Ad Angles (4x Omni + 1x Kling 4.5)", "type": "main", "index": 0 }]
+      ]
+    },
+    "Build 5 UGC Ad Angles (4x Omni + 1x Kling 4.5)": {
+      "main": [
+        [{ "node": "Submit Video Ad Job (Filou /v1)", "type": "main", "index": 0 }]
+      ]
+    },
+    "Submit Video Ad Job (Filou /v1)": {
+      "main": [
+        [{ "node": "Seed Poll Queue (Validate Job IDs)", "type": "main", "index": 0 }]
+      ]
+    },
+    "Seed Poll Queue (Validate Job IDs)": {
+      "main": [
+        [{ "node": "Loop Over Video Jobs", "type": "main", "index": 0 }]
+      ]
+    },
+    "Loop Over Video Jobs": {
+      "main": [
+        [{ "node": "Compile 5 UGC Ads Campaign Bundle", "type": "main", "index": 0 }],
+        [{ "node": "Init Per-Item Deadline (10 min)", "type": "main", "index": 0 }]
+      ]
+    },
+    "Init Per-Item Deadline (10 min)": {
+      "main": [
+        [{ "node": "IF Still Pending", "type": "main", "index": 0 }]
+      ]
+    },
+    "IF Still Pending": {
+      "main": [
+        [{ "node": "Wait 5s Before Poll", "type": "main", "index": 0 }],
+        [{ "node": "Loop Over Video Jobs", "type": "main", "index": 0 }]
+      ]
+    },
+    "Wait 5s Before Poll": {
+      "main": [
+        [{ "node": "Poll Video Job Status", "type": "main", "index": 0 }]
+      ]
+    },
+    "Poll Video Job Status": {
+      "main": [
+        [{ "node": "Normalize Poll State", "type": "main", "index": 0 }]
+      ]
+    },
+    "Normalize Poll State": {
+      "main": [
+        [{ "node": "IF Still Pending", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "filouPricingVersion": "v238.1"
+  },
+  "tags": [
+    { "name": "filou" },
+    { "name": "shopify" },
+    { "name": "ugc-ads" },
+    { "name": "video-ai" }
+  ]
+}

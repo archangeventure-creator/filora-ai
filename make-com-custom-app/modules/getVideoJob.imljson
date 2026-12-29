@@ -1,0 +1,86 @@
+{
+  "name": "getVideoJob",
+  "label": "Get Video Job Status & Auto-Refund",
+  "description": "Polls an asynchronous Filou.dev video job by Job ID (`GET /v1/videos/{id}`). Returns MP4 download URL upon completion, or exact `auto_refunded_cents` / `auto_refunded_eur` if an upstream engine failed. Use inside a Make Repeater + Sleep loop.",
+  "type": "action",
+  "connection": "filou-api-key",
+  "communication": {
+    "url": "/v1/videos/{{encodeURL(trim(parameters.job_id))}}",
+    "method": "GET",
+    "response": {
+      "valid": "{{body.ok = true}}",
+      "output": {
+        "ok": "{{body.ok}}",
+        "sandbox": "{{if(body.sandbox = true; true; false)}}",
+        "job_id": "{{ifempty(body.job_id; body.id)}}",
+        "status": "{{body.status}}",
+        "is_completed": "{{body.status = 'completed' || body.status = 'succeeded'}}",
+        "is_in_progress": "{{body.status = 'queued' || body.status = 'in_progress' || body.status = 'processing'}}",
+        "is_failed": "{{body.status = 'failed' || body.status = 'error' || body.status = 'canceled' || body.status = 'cancelled'}}",
+        "video_url": "{{ifempty(body.video_url; ifempty(body.download_url; body.metadata.url))}}",
+        "download_url": "{{ifempty(body.download_url; body.video_url)}}",
+        "kind": "{{body.kind}}",
+        "tier": "{{body.tier}}",
+        "expires_at": "{{body.expires_at}}",
+        "auto_refunded": "{{if(body.auto_refunded = true; true; if(if(body.auto_refunded_cents != null; body.auto_refunded_cents; if(body.refunded_cents != null; body.refunded_cents; 0)) > 0; true; false))}}",
+        "auto_refunded_cents": "{{if(body.auto_refunded_cents != null; body.auto_refunded_cents; if(body.refunded_cents != null; body.refunded_cents; 0))}}",
+        "auto_refunded_eur": "{{if(body.auto_refunded_cents != null; body.auto_refunded_cents; if(body.refunded_cents != null; body.refunded_cents; 0)) / 100}}",
+        "error_message": "{{ifempty(body.error.message; body.error_message)}}",
+        "notice": "{{body.notice}}",
+        "request_id": "{{ifempty(body.request_id; body.job_id)}}"
+      }
+    }
+  },
+  "expect": [
+    {
+      "name": "job_id",
+      "type": "text",
+      "label": "Video Job ID",
+      "required": true,
+      "validate": {
+        "pattern": "^[A-Za-z0-9_-]{6,96}$"
+      },
+      "help": "The `job_id` returned by the 'Generate Video' module (alphanumeric, `_` or `-`, e.g. `fjob_sandbox_v1vid_geminiomni12flash_0001`)."
+    }
+  ],
+  "interface": [
+    { "name": "ok", "type": "boolean", "label": "Request Succeeded" },
+    { "name": "sandbox", "type": "boolean", "label": "Sandbox Mode (€0)" },
+    { "name": "job_id", "type": "text", "label": "Video Job ID" },
+    { "name": "status", "type": "text", "label": "Job Status" },
+    { "name": "is_completed", "type": "boolean", "label": "Is Completed" },
+    { "name": "is_in_progress", "type": "boolean", "label": "Is Still Processing" },
+    { "name": "is_failed", "type": "boolean", "label": "Is Failed" },
+    { "name": "video_url", "type": "url", "label": "MP4 Video URL" },
+    { "name": "download_url", "type": "url", "label": "Direct Download URL" },
+    { "name": "kind", "type": "text", "label": "Job Kind" },
+    { "name": "tier", "type": "text", "label": "Render Tier" },
+    { "name": "expires_at", "type": "date", "label": "Download URL Expiry (UTC)" },
+    { "name": "auto_refunded", "type": "boolean", "label": "Auto-Refunded on Failure" },
+    { "name": "auto_refunded_cents", "type": "uinteger", "label": "Auto-Refunded (EUR Cents)" },
+    { "name": "auto_refunded_eur", "type": "number", "label": "Auto-Refunded (EUR)" },
+    { "name": "error_message", "type": "text", "label": "Failure Reason (if any)" },
+    { "name": "notice", "type": "text", "label": "API Notice" },
+    { "name": "request_id", "type": "text", "label": "Request ID" }
+  ],
+  "samples": {
+    "ok": true,
+    "sandbox": true,
+    "job_id": "fjob_sandbox_v1vid_geminiomni12flash_0001",
+    "status": "completed",
+    "is_completed": true,
+    "is_in_progress": false,
+    "is_failed": false,
+    "video_url": "https://filora.studio/assets/videos/filora-studio-preview-loop.mp4",
+    "download_url": "https://filora.studio/assets/videos/filora-studio-preview-loop.mp4",
+    "kind": "v1_video",
+    "tier": "1080p_5s",
+    "expires_at": "2027-01-27T23:27:15+00:00",
+    "auto_refunded": false,
+    "auto_refunded_cents": 0,
+    "auto_refunded_eur": 0,
+    "error_message": null,
+    "notice": "Résultat vidéo de démonstration Sandbox (0 €). Passez une clé fk_live_... en production.",
+    "request_id": "fjob_sandbox_v1vid_geminiomni12flash_0001"
+  }
+}

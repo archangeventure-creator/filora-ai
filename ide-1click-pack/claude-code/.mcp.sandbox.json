@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "filou": {
+      "type": "http",
+      "url": "https://filou.dev/mcp",
+      "headers": {
+        "Authorization": "Bearer fk_test_filora_sandbox_000000000000000000000000",
+        "Accept": "application/json, text/event-stream"
+      }
+    }
+  }
+}

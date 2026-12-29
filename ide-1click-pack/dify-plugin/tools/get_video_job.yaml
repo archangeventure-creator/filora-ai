@@ -1,0 +1,45 @@
+identity:
+  name: get_video_job
+  author: filora-france
+  label:
+    en_US: Get Video Job Status & Auto-Refund
+    fr_FR: Suivre un Job Vidéo & Remboursement Auto
+description:
+  human:
+    en_US: Poll an asynchronous Filou.dev video generation job via GET https://filou.dev/v1/videos/{job_id}. Returns the final MP4 URL when completed, or auto_refunded_cents if an upstream engine failed.
+    fr_FR: Interroge le statut d'un job vidéo asynchrone Filou.dev via GET https://filou.dev/v1/videos/{job_id}. Renvoie l'URL MP4 finale dès achèvement, ou auto_refunded_cents en cas d'échec.
+  llm: Poll an asynchronous video job returned by generate_video using its job_id. Check status (queued, in_progress, completed, failed). If completed, return video_url. If failed, report error_message and auto_refunded_cents.
+parameters:
+  - name: job_id
+    type: string
+    required: true
+    label:
+      en_US: Video Job ID
+      fr_FR: Identifiant du job vidéo
+    human_description:
+      en_US: The job_id returned by generate_video (alphanumeric, _ or -).
+      fr_FR: L'identifiant job_id renvoyé par generate_video (alphanumérique, _ ou -).
+    llm_description: Exact job_id string returned by generate_video.
+    form: llm
+output_schema:
+  type: object
+  properties:
+    job_id:
+      type: string
+    status:
+      type: string
+    is_completed:
+      type: boolean
+    is_failed:
+      type: boolean
+    video_url:
+      type: string
+    auto_refunded_cents:
+      type: integer
+    error_message:
+      type: string
+    sandbox:
+      type: boolean
+extra:
+  python:
+    source: tools/get_video_job.py

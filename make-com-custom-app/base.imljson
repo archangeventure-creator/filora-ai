@@ -1,0 +1,56 @@
+{
+  "baseUrl": "https://filou.dev",
+  "headers": {
+    "Authorization": "Bearer {{connection.apiKey}}",
+    "Accept": "application/json",
+    "User-Agent": "Make-Filou-CustomApp/1.1.0 (+https://filou.dev)"
+  },
+  "response": {
+    "error": {
+      "type": "RuntimeError",
+      "message": "[HTTP {{statusCode}}] {{ifempty(body.error.message; ifempty(body.message; 'Unexpected Filou.dev API error'))}} (code: {{ifempty(body.error.code; ifempty(body.code; 'unknown'))}}, request_id: {{ifempty(body.request_id; 'n/a')}})",
+      "401": {
+        "type": "InvalidAccessTokenError",
+        "message": "[HTTP 401 — Invalid or Revoked Filou.dev API Key] {{ifempty(body.error.message; ifempty(body.message; 'Verify your fk_live_... prepaid key or use the free €0 Sandbox key (fk_test_filora_sandbox_000000000000000000000000).'))}} (request_id: {{ifempty(body.request_id; 'n/a')}})"
+      },
+      "402": {
+        "type": "RuntimeError",
+        "message": "[HTTP 402 — Insufficient Prepaid EUR Balance] {{ifempty(body.error.message; ifempty(body.message; 'Your prepaid Filou.dev EUR balance is too low for this generation.'))}} Top up from €10 (zero subscription) at https://filou.dev/#activer-cle (balance_cents: {{if(body.balance_cents != null; body.balance_cents; 'n/a')}}, required_cents: {{if(body.required_cents != null; body.required_cents; 'n/a')}}, request_id: {{ifempty(body.request_id; 'n/a')}})."
+      },
+      "403": {
+        "type": "DataError",
+        "message": "[HTTP 403 — Action Forbidden or Sub-Key Scope Denied] {{ifempty(body.error.message; ifempty(body.message; 'This Filou.dev key does not have permission for this endpoint or budget scope. Check sub-key permissions at https://filou.dev/#activer-cle.'))}} (request_id: {{ifempty(body.request_id; 'n/a')}})"
+      },
+      "409": {
+        "type": "DataError",
+        "message": "[HTTP 409 — Quote/Budget Guard or Idempotency Conflict (€0.00 Debited)] {{ifempty(body.error.message; ifempty(body.message; 'max_cost_cents, expected_pricing_version, or Idempotency-Key conflict blocked execution with zero extra charge.'))}} (current_cost_cents: {{if(body.current_cost_cents != null; body.current_cost_cents; 'n/a')}}, pricing_version: {{ifempty(body.pricing_version; 'n/a')}}, request_id: {{ifempty(body.request_id; 'n/a')}})."
+      },
+      "429": {
+        "type": "RateLimitError",
+        "message": "[HTTP 429 — Rate Limit Reached] {{ifempty(body.error.message; ifempty(body.message; 'Too many requests. Make can safely retry with backoff using the same Idempotency-Key.'))}} (retry_after: {{ifempty(headers.'retry-after'; 'n/a')}}, request_id: {{ifempty(body.request_id; 'n/a')}})"
+      },
+      "500": {
+        "type": "ConnectionError",
+        "message": "[HTTP 500 — Temporary Upstream Error] {{ifempty(body.error.message; ifempty(body.message; 'Transient Filou.dev server error. Safe to retry with the same Idempotency-Key.'))}} (auto_refunded_cents: {{if(body.auto_refunded_cents != null; body.auto_refunded_cents; 0)}}, request_id: {{ifempty(body.request_id; 'n/a')}})"
+      },
+      "502": {
+        "type": "ConnectionError",
+        "message": "[HTTP 502 — Upstream Gateway Unavailable] Safe to retry with the same Idempotency-Key (request_id: {{ifempty(body.request_id; 'n/a')}})."
+      },
+      "503": {
+        "type": "ConnectionError",
+        "message": "[HTTP 503 — Service Temporarily Unavailable] Safe to retry with the same Idempotency-Key (request_id: {{ifempty(body.request_id; 'n/a')}})."
+      },
+      "504": {
+        "type": "ConnectionError",
+        "message": "[HTTP 504 — Upstream Gateway Timeout] Safe to retry with the same Idempotency-Key (request_id: {{ifempty(body.request_id; 'n/a')}})."
+      }
+    }
+  },
+  "log": {
+    "sanitize": [
+      "request.headers.authorization",
+      "request.headers.Authorization"
+    ]
+  }
+}

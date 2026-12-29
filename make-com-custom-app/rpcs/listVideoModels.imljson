@@ -1,0 +1,22 @@
+{
+  "name": "listVideoModels",
+  "label": "List Live Filou.dev Video Models (EUR)",
+  "description": "Deterministic RPC returning the 18 live Text-to-Video and Image-to-Video models (480p–4K) from GET https://filou.dev/v1/models without relying on RPC query string parameters.",
+  "communication": {
+    "url": "/v1/models",
+    "method": "GET",
+    "headers": {
+      "Accept": "application/json",
+      "User-Agent": "Make-Filou-CustomApp/1.1.0 (+https://filou.dev)"
+    },
+    "response": {
+      "iterate": "{{body.data}}",
+      "condition": "{{item.category = 'video'}}",
+      "output": {
+        "label": "{{item.name}} [{{item.id}}] — {{ifempty(get(item.pricing_tiers; item.default_resolution + '.clip_5s_eur'); ifempty(get(item.pricing_tiers; item.default_resolution + '.unit_eur'); 'live'))}} EUR/5s ({{item.default_resolution}}{{if(item.max_discount_vs_public_pct > 0; ', -' + item.max_discount_vs_public_pct + '%'; '')}})",
+        "value": "{{item.id}}"
+      }
+    }
+  },
+  "parameters": []
+}

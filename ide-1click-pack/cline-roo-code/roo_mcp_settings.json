@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "filou": {
+      "type": "streamable-http",
+      "url": "https://filou.dev/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:FILOU_API_KEY}",
+        "Accept": "application/json, text/event-stream"
+      },
+      "disabled": false,
+      "alwaysAllow": [
+        "filora_catalog",
+        "filora_list_models",
+        "filora_estimate",
+        "filora_balance",
+        "filora_get_job"
+      ],
+      "timeout": 120
+    }
+  }
+}

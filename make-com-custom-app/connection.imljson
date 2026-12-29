@@ -1,0 +1,41 @@
+{
+  "name": "filou-api-key",
+  "label": "Filou.dev Prepaid EUR API Key",
+  "type": "apiKey",
+  "communication": {
+    "url": "https://filou.dev/v1/balance",
+    "method": "GET",
+    "headers": {
+      "Authorization": "Bearer {{parameters.apiKey}}",
+      "Accept": "application/json",
+      "User-Agent": "Make-Filou-CustomApp/1.1.0 (+https://filou.dev)"
+    },
+    "response": {
+      "valid": "{{body.ok = true}}",
+      "metadata": {
+        "type": "text",
+        "value": "{{if(body.sandbox = true; '[SANDBOX €0] '; '[LIVE EUR] ')}}{{ifempty(body.label; body.key_prefix)}} — €{{if(body.balance_eur != null; formatNumber(body.balance_eur; 2; '.'; ''); '0.00')}}"
+      },
+      "error": {
+        "type": "InvalidAccessTokenError",
+        "message": "[HTTP {{statusCode}}] Invalid Filou.dev API key: {{ifempty(body.error.message; ifempty(body.message; 'Use a fk_live_... key from https://filou.dev/#activer-cle or the free €0 sandbox key fk_test_filora_sandbox_000000000000000000000000.'))}}"
+      }
+    },
+    "log": {
+      "sanitize": [
+        "request.headers.authorization",
+        "request.headers.Authorization",
+        "parameters.apiKey"
+      ]
+    }
+  },
+  "parameters": [
+    {
+      "name": "apiKey",
+      "type": "password",
+      "label": "Filou.dev API Key",
+      "required": true,
+      "help": "Enter your prepaid EUR API key (`fk_live_...` or `fk_sub_...`) from https://filou.dev/#activer-cle (from €10, zero monthly subscription, French EUR invoicing), or test immediately without a credit card (€0.00) using the public Developer Sandbox key: `fk_test_filora_sandbox_000000000000000000000000`."
+    }
+  ]
+}

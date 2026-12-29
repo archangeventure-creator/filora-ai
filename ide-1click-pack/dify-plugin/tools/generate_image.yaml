@@ -1,0 +1,177 @@
+identity:
+  name: generate_image
+  author: filora-france
+  label:
+    en_US: Generate Image or Vector .SVG (1K–8K)
+    fr_FR: Générer une Image ou un Vector .SVG (1K–8K)
+description:
+  human:
+    en_US: Generate 1K–8K raster images or editable native Vector .SVG graphics via POST https://filou.dev/v1/images/generations with EUR pricing from €0.01, Idempotency-Key deduplication, and max_cost_cents budget ceiling.
+    fr_FR: Génère des images 1K–8K ou des fichiers Vector .SVG éditables via POST https://filou.dev/v1/images/generations dès 0,01 € avec Idempotency-Key et plafond max_cost_cents.
+  llm: Generate a raster image (1K, 2K, 4K, 8K) or native editable Vector .SVG file using Filou.dev prepaid EUR API. Use recraft-v4.1-vector for logos/icons (.SVG), muse-image-2 (€0.01) for drafts, nano-banana-3 (2K €0.04 / 8K €0.15) or gpt-image-2.6-sunburst (4K €0.07) for high-resolution visuals. Always set max_cost_cents for budget safety.
+parameters:
+  - name: prompt
+    type: string
+    required: true
+    label:
+      en_US: Prompt
+      fr_FR: Prompt
+    human_description:
+      en_US: Visual description of the image or vector illustration to generate.
+      fr_FR: Description visuelle de l'image ou de l'illustration vectorielle à générer.
+    llm_description: Detailed prompt describing subject, composition, lighting, and style.
+    form: llm
+  - name: model
+    type: select
+    required: false
+    default: nano-banana-3
+    label:
+      en_US: Model
+      fr_FR: Modèle
+    human_description:
+      en_US: Choose a live Filou.dev image or vector SVG model.
+      fr_FR: Choisissez un modèle image ou vectoriel SVG actif sur Filou.dev.
+    llm_description: Live Filou.dev image model ID (nano-banana-3, gpt-image-2.6-sunburst, recraft-v4.1-vector, seedream-5.5, muse-image-2, kling-image-4.0).
+    form: form
+    options:
+      - value: nano-banana-3
+        label:
+          en_US: Google Nano Banana 3 (2K €0.04 / 4K €0.08 / 8K €0.15)
+          fr_FR: Google Nano Banana 3 (2K 0,04 € / 4K 0,08 € / 8K 0,15 €)
+      - value: gpt-image-2.6-sunburst
+        label:
+          en_US: OpenAI GPT Image 2.6 Sunburst (4K €0.07, -64%)
+          fr_FR: OpenAI GPT Image 2.6 Sunburst (4K 0,07 €, -64 %)
+      - value: recraft-v4.1-vector
+        label:
+          en_US: Recraft V4.1 Vector Native .SVG (€0.10)
+          fr_FR: Recraft V4.1 Vector .SVG Natif (0,10 €)
+      - value: muse-image-2
+        label:
+          en_US: Meta Muse Image 2 (2K €0.01, -57%)
+          fr_FR: Meta Muse Image 2 (2K 0,01 €, -57 %)
+      - value: seedream-5.5
+        label:
+          en_US: ByteDance Seedream 5.5 (2K €0.03)
+          fr_FR: ByteDance Seedream 5.5 (2K 0,03 €)
+      - value: kling-image-4.0
+        label:
+          en_US: Kuaishou Kling Image 4.0 (2K €0.09 / 4K €0.12)
+          fr_FR: Kuaishou Kling Image 4.0 (2K 0,09 € / 4K 0,12 €)
+  - name: resolution
+    type: select
+    required: false
+    default: 2k
+    label:
+      en_US: Resolution
+      fr_FR: Résolution
+    human_description:
+      en_US: Output resolution (automatically set to vector for recraft-v4.1-vector).
+      fr_FR: Résolution de sortie (forcée à vector pour recraft-v4.1-vector).
+    form: form
+    options:
+      - value: 1k
+        label:
+          en_US: 1K
+          fr_FR: 1K
+      - value: 2k
+        label:
+          en_US: 2K HD
+          fr_FR: 2K HD
+      - value: 4k
+        label:
+          en_US: 4K UHD
+          fr_FR: 4K UHD
+      - value: 8k
+        label:
+          en_US: 8K Master (Nano Banana 3)
+          fr_FR: 8K Master (Nano Banana 3)
+      - value: vector
+        label:
+          en_US: Vector .SVG (Recraft V4.1)
+          fr_FR: Vector .SVG (Recraft V4.1)
+  - name: aspect_ratio
+    type: select
+    required: false
+    default: "16:9"
+    label:
+      en_US: Aspect Ratio
+      fr_FR: Ratio d'aspect
+    human_description:
+      en_US: Frame ratio for the generated image.
+      fr_FR: Format de l'image générée.
+    form: form
+    options:
+      - value: "16:9"
+        label:
+          en_US: "16:9 (Landscape)"
+          fr_FR: "16:9 (Paysage)"
+      - value: "9:16"
+        label:
+          en_US: "9:16 (Vertical)"
+          fr_FR: "9:16 (Vertical)"
+      - value: "1:1"
+        label:
+          en_US: "1:1 (Square)"
+          fr_FR: "1:1 (Carré)"
+      - value: "4:3"
+        label:
+          en_US: "4:3 (Classic)"
+          fr_FR: "4:3 (Classique)"
+      - value: "3:4"
+        label:
+          en_US: "3:4 (Portrait)"
+          fr_FR: "3:4 (Portrait)"
+  - name: image_urls
+    type: string
+    required: false
+    label:
+      en_US: Reference Image URLs (Comma-Separated)
+      fr_FR: URLs d'images de référence (séparées par virgules)
+    human_description:
+      en_US: Optional comma-separated HTTPS reference image URLs for product consistency or edits.
+      fr_FR: URLs HTTPS optionnelles d'images de référence séparées par des virgules.
+    form: llm
+  - name: max_cost_cents
+    type: number
+    required: false
+    default: 25
+    label:
+      en_US: Max Cost Ceiling (EUR Cents)
+      fr_FR: Plafond budgétaire (centimes EUR)
+    human_description:
+      en_US: Hard EUR-cent cap (e.g. 25 = €0.25). Returns HTTP 409 (€0 debited) if exceeded.
+      fr_FR: Plafond strict en centimes EUR (ex. 25 = 0,25 €). Renvoie HTTP 409 (0 € débité) si dépassé.
+    form: form
+  - name: idempotency_key
+    type: string
+    required: false
+    label:
+      en_US: Idempotency Key
+      fr_FR: Clé d'idempotence
+    human_description:
+      en_US: Optional deduplication key sent in the Idempotency-Key header to prevent double charges on retry.
+      fr_FR: Clé de déduplication optionnelle envoyée dans l'en-tête Idempotency-Key.
+    form: form
+output_schema:
+  type: object
+  properties:
+    job_id:
+      type: string
+    image_url:
+      type: string
+    mime_type:
+      type: string
+    model:
+      type: string
+    resolution:
+      type: string
+    cost_cents:
+      type: integer
+    remaining_balance_cents:
+      type: integer
+    sandbox:
+      type: boolean
+extra:
+  python:
+    source: tools/generate_image.py

@@ -1,0 +1,330 @@
+{
+  "name": "Filou.dev — Brand Editable Vector .SVG Logo + 3x 4K Social Kit (€0.31 Total)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "> **Creator Hub Edition (Zero Embedded Keys):** Create one **Header Auth** credential (`Name: Authorization`, `Value: Bearer <your key>`) and attach it to the Filou HTTP nodes.\n\n## Client Brand Brief -> Editable `.SVG` Logo + 3x 4K Social Kit\n\n**100% Native n8n Nodes + [Filou.dev](https://filou.dev/en/) (`v238.1` EUR Pricing, VAT n/a art. 293 B CGI)**\n\n### Exact Cost Per Complete Brand Kit\n- 1x True Editable Vector `.SVG` Logo (`recraft-v4.1-vector`, `vector`): **€0.10**\n- 3x 4K Brand Declinations (`gpt-image-2.6-sunburst`, `4k` @ €0.07 × 3): **€0.21**\n  - LinkedIn / X Header (`16:9` 4K) · Instagram Square (`1:1` 4K) · Story / Reel Cover (`9:16` 4K)\n- **Complete Brand Kit Cost:** **€0.31**\n\n### Instant €0 Sandbox Test & Production Switch\nPre-wired with Filou's public non-secret Sandbox header (`<YOUR_FILOU_SANDBOX_OR_LIVE_KEY>`) — click **Test workflow** for €0.00.\nFor production: **1.** Delete the manual `Authorization` header on each Filou HTTP node. **2.** Select **Generic Credential Type -> Header Auth** (`Authorization: Bearer <YOUR_FILOU_LIVE_KEY>`). **3.** Test once.\nPrepaid packs: `WELCOME_DESKTOP` (€10 -> €13) · `PILOTE50` (€50 -> €60) at [filou.dev/partenaires/](https://filou.dev/partenaires/).",
+        "height": 460,
+        "width": 560,
+        "color": 6
+      },
+      "id": "a3030000-0003-4000-8000-000000000001",
+      "name": "Sticky Note — Brand Kit Pricing (€0.31)",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        80,
+        20
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "a3030000-0003-4000-8000-000000000002",
+      "name": "Manual Test Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        100,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "formTitle": "Generate Brand Vector SVG + 4K Social Kit",
+        "formDescription": "Enter your brand brief to generate an editable .SVG logo (€0.10) + three 4K social visuals (€0.21).",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Brand Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Industry & Visual Style",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Primary Color Palette",
+              "requiredField": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a3030000-0003-4000-8000-000000000003",
+      "name": "Client Brand Brief Form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        100,
+        740
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "br-2",
+              "name": "brand_name",
+              "value": "={{ String($json['Brand Name'] || 'Atelier Nordique Coffee').trim().slice(0, 120) }}",
+              "type": "string"
+            },
+            {
+              "id": "br-3",
+              "name": "brand_style",
+              "value": "={{ String($json['Industry & Visual Style'] || 'Minimalist Scandinavian specialty coffee roastery, clean geometric emblem, warm editorial mood').trim().slice(0, 300) }}",
+              "type": "string"
+            },
+            {
+              "id": "br-4",
+              "name": "palette",
+              "value": "={{ String($json['Primary Color Palette'] || 'Deep espresso brown, warm sand cream, brushed copper').trim().slice(0, 180) }}",
+              "type": "string"
+            },
+            {
+              "id": "br-5",
+              "name": "run_id",
+              "value": "={{ String($execution.id || 'brand-kit-001').replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 48) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a3030000-0003-4000-8000-000000000004",
+      "name": "Config & Brand Brief",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        380,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://filou.dev/v1/images/generations",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "Filou-n8n-Template/1.0"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "=n8n-brand-svg-{{ $json.run_id }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'recraft-v4.1-vector', prompt: 'Clean iconic flat vector logo symbol for ' + $json.brand_name + '. Style: ' + $json.brand_style + '. Palette: ' + $json.palette + '. Pure crisp SVG paths on solid background, no photorealism.', resolution: 'vector', aspect_ratio: '1:1', max_cost_cents: 12 }) }}",
+        "options": {
+          "timeout": 90000
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "a3030000-0003-4000-8000-000000000005",
+      "name": "Generate Editable .SVG Logo (Recraft V4.1 · €0.10)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        500
+      ],
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "jsCode": "const b = $input.first().json;\nconst variants = [\n  {\n    slot: 'linkedin_x_banner_16_9',\n    aspect_ratio: '16:9',\n    prompt: `Ultra-crisp 4K brand hero banner for ${b.brand_name}. ${b.brand_style}. Color palette: ${b.palette}. Wide editorial composition with generous negative space for headline typography.`\n  },\n  {\n    slot: 'instagram_square_1_1',\n    aspect_ratio: '1:1',\n    prompt: `Premium 4K square brand launch visual for ${b.brand_name}. ${b.brand_style}. Color palette: ${b.palette}. Balanced studio lighting, refined packaging and material textures.`\n  },\n  {\n    slot: 'story_reel_cover_9_16',\n    aspect_ratio: '9:16',\n    prompt: `Vertical 9:16 4K social story brand backdrop for ${b.brand_name}. ${b.brand_style}. Color palette: ${b.palette}. Dramatic sunlit shadows, clean lower third space.`\n  }\n];\n\nreturn variants.map((v) => ({\n  json: {\n    ...v,\n    brand_name: b.brand_name,\n    idempotency_key: `n8n-brand-4k-${b.run_id}-${v.slot}`\n  }\n}));"
+      },
+      "id": "a3030000-0003-4000-8000-000000000006",
+      "name": "Prepare 3x 4K Social Declinations",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        680,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://filou.dev/v1/images/generations",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "Filou-n8n-Template/1.0"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ $json.idempotency_key }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'gpt-image-2.6-sunburst', prompt: $json.prompt, resolution: '4k', aspect_ratio: $json.aspect_ratio, max_cost_cents: 10 }) }}",
+        "options": {
+          "timeout": 90000
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "a3030000-0003-4000-8000-000000000007",
+      "name": "Generate 4K Social Visual (Sunburst 2.6 · €0.07)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        760
+      ],
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
+      "id": "a3030000-0003-4000-8000-000000000008",
+      "name": "Merge SVG + 4K Social Assets",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        1240,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const brief = $('Config & Brand Brief').first().json;\nconst items = $input.all().map((i) => i.json);\nconst svgAsset = items.find((x) => x.model === 'recraft-v4.1-vector' || x.output_format === 'svg');\nconst rasterAssets = items.filter((x) => x !== svgAsset);\n\nconst chargedCents = items.reduce((acc, x) => acc + Number(x.cost_cents || 0), 0);\nconst prodCents = items.reduce((acc, x) => acc + Number(x.production_cost_cents || x.cost_cents || 0), 0);\n\nreturn [{\n  json: {\n    workflow_version: 'v238.1',\n    brand_name: brief.brand_name,\n    palette: brief.palette,\n    logo_svg_url: svgAsset?.data?.[0]?.url || '',\n    social_4k_assets: rasterAssets.map((r, idx) => ({\n      index: idx + 1,\n      model: r.model,\n      resolution: r.resolution,\n      aspect_ratio: r.aspect_ratio,\n      url: r.data?.[0]?.url || ''\n    })),\n    total_charged_eur: Number((chargedCents / 100).toFixed(2)),\n    production_reference_eur: Number((prodCents / 100).toFixed(2)) || 0.31\n  }\n}];"
+      },
+      "id": "a3030000-0003-4000-8000-000000000009",
+      "name": "Compile Brand Kit & EUR Cost Receipt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1500,
+        640
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Test Trigger": {
+      "main": [
+        [
+          {
+            "node": "Config & Brand Brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Client Brand Brief Form": {
+      "main": [
+        [
+          {
+            "node": "Config & Brand Brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config & Brand Brief": {
+      "main": [
+        [
+          {
+            "node": "Generate Editable .SVG Logo (Recraft V4.1 · €0.10)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Prepare 3x 4K Social Declinations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Editable .SVG Logo (Recraft V4.1 · €0.10)": {
+      "main": [
+        [
+          {
+            "node": "Merge SVG + 4K Social Assets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare 3x 4K Social Declinations": {
+      "main": [
+        [
+          {
+            "node": "Generate 4K Social Visual (Sunburst 2.6 · €0.07)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate 4K Social Visual (Sunburst 2.6 · €0.07)": {
+      "main": [
+        [
+          {
+            "node": "Merge SVG + 4K Social Assets",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge SVG + 4K Social Assets": {
+      "main": [
+        [
+          {
+            "node": "Compile Brand Kit & EUR Cost Receipt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "filouPricingVersion": "v238.1",
+    "filouEdition": "creator-hub-header-auth"
+  },
+  "tags": [
+    {
+      "name": "filou"
+    },
+    {
+      "name": "branding"
+    },
+    {
+      "name": "svg-logo"
+    },
+    {
+      "name": "recraft"
+    }
+  ]
+}

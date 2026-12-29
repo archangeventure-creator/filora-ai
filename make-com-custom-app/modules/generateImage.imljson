@@ -1,0 +1,201 @@
+{
+  "name": "generateImage",
+  "label": "Generate Image or Vector SVG (1K–8K)",
+  "description": "Generates a 1K–8K raster image or native editable Vector .SVG across 17 models (Nano Banana 3 8K, GPT Image 2.6 Sunburst 4K, Recraft V4.1 Vector SVG, Seedream 5.5, Meta Muse Image 2 from €0.01) with required Idempotency-Key retry protection and max_cost_cents budget ceiling.",
+  "type": "action",
+  "connection": "filou-api-key",
+  "communication": {
+    "url": "/v1/images/generations",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json",
+      "Idempotency-Key": "{{trim(parameters.idempotency_key)}}"
+    },
+    "body": {
+      "model": "{{parameters.model}}",
+      "prompt": "{{parameters.prompt}}",
+      "resolution": "{{if(parameters.model = 'recraft-v4.1-vector'; 'vector'; ifempty(parameters.resolution; '2k'))}}",
+      "aspect_ratio": "{{ifempty(parameters.aspect_ratio; '16:9')}}",
+      "image_urls": "{{parameters.image_urls}}",
+      "max_cost_cents": "{{parameters.max_cost_cents}}",
+      "expected_pricing_version": "{{parameters.expected_pricing_version}}"
+    },
+    "response": {
+      "valid": "{{body.ok = true}}",
+      "output": {
+        "ok": "{{body.ok}}",
+        "sandbox": "{{if(body.sandbox = true; true; false)}}",
+        "job_id": "{{body.job_id}}",
+        "model": "{{body.model}}",
+        "resolution": "{{body.resolution}}",
+        "aspect_ratio": "{{body.aspect_ratio}}",
+        "output_format": "{{body.output_format}}",
+        "image_url": "{{first(body.data).url}}",
+        "mime_type": "{{first(body.data).mime_type}}",
+        "images": "{{body.data}}",
+        "cost_cents": "{{if(body.cost_cents != null; body.cost_cents; 0)}}",
+        "cost_eur": "{{if(body.cost_cents != null; body.cost_cents / 100; 0)}}",
+        "production_cost_cents": "{{if(body.production_cost_cents != null; body.production_cost_cents; if(body.cost_cents != null; body.cost_cents; 0))}}",
+        "remaining_balance_cents": "{{body.remaining_balance_cents}}",
+        "remaining_balance_eur": "{{if(body.remaining_balance_cents != null; body.remaining_balance_cents / 100; null)}}",
+        "auto_refunded_cents": "{{if(body.auto_refunded_cents != null; body.auto_refunded_cents; 0)}}",
+        "auto_refunded_eur": "{{if(body.auto_refunded_cents != null; body.auto_refunded_cents / 100; 0)}}",
+        "created": "{{body.created}}",
+        "request_id": "{{body.request_id}}"
+      }
+    }
+  },
+  "expect": [
+    {
+      "name": "model",
+      "type": "select",
+      "label": "Image / SVG Model",
+      "required": true,
+      "mappable": true,
+      "default": "nano-banana-3",
+      "options": "rpc://listImageModels",
+      "help": "Choose from 17 live EUR models (e.g., `muse-image-2` €0.01, `nano-banana-3` 2K €0.04 / 8K €0.15, `gpt-image-2.6-sunburst` 4K €0.07, `recraft-v4.1-vector` editable .SVG €0.10). Mappable in case of temporary RPC latency."
+    },
+    {
+      "name": "prompt",
+      "type": "text",
+      "label": "Prompt",
+      "required": true,
+      "help": "Detailed visual description of the image or vector SVG to generate."
+    },
+    {
+      "name": "idempotency_key",
+      "type": "text",
+      "label": "Idempotency Key (Required — Retry Protection)",
+      "required": true,
+      "validate": {
+        "min": 6,
+        "max": 128
+      },
+      "help": "Unique deterministic key per logical asset so automatic Make retries on 429/5xx never double-charge. Map a stable source ID such as `filou-img-{{1.id}}-v1` (bump to `-v2` to intentionally regenerate)."
+    },
+    {
+      "name": "resolution",
+      "type": "select",
+      "label": "Resolution",
+      "required": false,
+      "default": "2k",
+      "options": [
+        { "label": "1K (Fast draft)", "value": "1k" },
+        { "label": "2K (Standard HD)", "value": "2k" },
+        { "label": "4K UHD (Print / Hero)", "value": "4k" },
+        { "label": "8K Master (Nano Banana 3)", "value": "8k" },
+        { "label": "Vector .SVG (Recraft V4.1 Vector)", "value": "vector" }
+      ],
+      "help": "Automatically forced to `vector` when `recraft-v4.1-vector` is selected."
+    },
+    {
+      "name": "aspect_ratio",
+      "type": "select",
+      "label": "Aspect Ratio",
+      "required": false,
+      "default": "16:9",
+      "options": [
+        { "label": "16:9 (Landscape / YouTube / Web Hero)", "value": "16:9" },
+        { "label": "9:16 (Vertical / Reels / TikTok / Shorts)", "value": "9:16" },
+        { "label": "1:1 (Square / Instagram / E-commerce)", "value": "1:1" },
+        { "label": "4:3 (Classic Landscape)", "value": "4:3" },
+        { "label": "3:4 (Portrait / Pinterest)", "value": "3:4" },
+        { "label": "3:2 (DSLR Photo)", "value": "3:2" },
+        { "label": "2:3 (Poster / Story Card)", "value": "2:3" },
+        { "label": "21:9 (Ultrawide Banner)", "value": "21:9" }
+      ]
+    },
+    {
+      "name": "image_urls",
+      "type": "array",
+      "label": "Reference Image URLs (Optional)",
+      "required": false,
+      "spec": {
+        "type": "url",
+        "label": "HTTPS Image URL"
+      },
+      "help": "Optional list of up to 10 HTTPS reference image URLs for product consistency or image-to-image styling."
+    },
+    {
+      "name": "max_cost_cents",
+      "type": "uinteger",
+      "label": "Max Cost Ceiling (EUR Cents)",
+      "required": false,
+      "default": 25,
+      "validate": {
+        "min": 1
+      },
+      "help": "Budget safety guard in EUR cents (e.g. `25` = €0.25 max; minimum 1). If live price exceeds this ceiling, Filou.dev returns HTTP 409 and debits €0.00."
+    },
+    {
+      "name": "expected_pricing_version",
+      "type": "uinteger",
+      "label": "Expected Pricing Version (Optional Quote Lock)",
+      "required": false,
+      "advanced": true,
+      "validate": {
+        "min": 1
+      },
+      "help": "Optional `pricing_version` integer from GET /v1/models. If tariffs changed since quote time, Filou.dev aborts with HTTP 409 (€0.00 debited)."
+    }
+  ],
+  "interface": [
+    { "name": "ok", "type": "boolean", "label": "Success" },
+    { "name": "sandbox", "type": "boolean", "label": "Sandbox Mode (€0)" },
+    { "name": "job_id", "type": "text", "label": "Job ID" },
+    { "name": "model", "type": "text", "label": "Model Used" },
+    { "name": "resolution", "type": "text", "label": "Resolution" },
+    { "name": "aspect_ratio", "type": "text", "label": "Aspect Ratio" },
+    { "name": "output_format", "type": "text", "label": "Output Format" },
+    { "name": "image_url", "type": "url", "label": "Generated Image / SVG URL" },
+    { "name": "mime_type", "type": "text", "label": "MIME Type" },
+    {
+      "name": "images",
+      "type": "array",
+      "label": "Generated Assets",
+      "spec": {
+        "type": "collection",
+        "spec": [
+          { "name": "url", "type": "url", "label": "Asset URL" },
+          { "name": "mime_type", "type": "text", "label": "MIME Type" }
+        ]
+      }
+    },
+    { "name": "cost_cents", "type": "uinteger", "label": "Debited Cost (EUR Cents)" },
+    { "name": "cost_eur", "type": "number", "label": "Debited Cost (EUR)" },
+    { "name": "production_cost_cents", "type": "uinteger", "label": "Production Cost (EUR Cents)" },
+    { "name": "remaining_balance_cents", "type": "uinteger", "label": "Remaining Balance (EUR Cents)" },
+    { "name": "remaining_balance_eur", "type": "number", "label": "Remaining Balance (EUR)" },
+    { "name": "auto_refunded_cents", "type": "uinteger", "label": "Auto-Refunded (EUR Cents)" },
+    { "name": "auto_refunded_eur", "type": "number", "label": "Auto-Refunded (EUR)" },
+    { "name": "created", "type": "uinteger", "label": "Created Unix Timestamp" },
+    { "name": "request_id", "type": "text", "label": "Request ID" }
+  ],
+  "samples": {
+    "ok": true,
+    "sandbox": true,
+    "job_id": "fjob_sandbox_v1img_nanobanana3",
+    "model": "nano-banana-3",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "output_format": "webp",
+    "image_url": "https://filora.studio/assets/images/filora-studio-preview-poster.webp",
+    "mime_type": "image/webp",
+    "images": [
+      {
+        "url": "https://filora.studio/assets/images/filora-studio-preview-poster.webp",
+        "mime_type": "image/webp"
+      }
+    ],
+    "cost_cents": 0,
+    "cost_eur": 0,
+    "production_cost_cents": 4,
+    "remaining_balance_cents": 2500,
+    "remaining_balance_eur": 25,
+    "auto_refunded_cents": 0,
+    "auto_refunded_eur": 0,
+    "created": 1798500419,
+    "request_id": "req_sample_make_image_001"
+  }
+}

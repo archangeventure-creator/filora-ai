@@ -1,0 +1,38 @@
+---
+description: Generate 1K–8K raster images, editable Vector .SVG logos, 2K photo restorations, and 480p–4K videos in EUR via Filou.dev MCP tools
+alwaysApply: false
+---
+
+# Filou.dev Media Generation Rules (35 Models · Prepaid EUR · €0 Sandbox)
+
+When the user asks to generate images, icons, editable `.SVG` logos, product visuals, UI hero banners, archival photo restorations, or short AI videos inside Cursor, prefer the connected **`filou`** MCP server (`https://filou.dev/mcp`).
+
+## Available Live MCP Tools (9 Tools)
+
+1. **Free & Read-Only (Zero API Key Required):**
+   - `filora_list_models`: List all 35 live Photo/SVG (`category: "image"` / `"svg"`) and Video (`category: "video"`) models with real-time EUR pricing and discounts vs public APIs.
+   - `filora_catalog`: Official Filora Monteur Pro 4K, Filora Studio, and API pricing overview.
+   - `filora_estimate`: Exact EUR TTC cost simulator for photo/video memory film projects.
+2. **Account & Job Inspection:**
+   - `filora_balance`: Check remaining prepaid EUR balance, 3DS auto-recharge status, and remaining capacity.
+   - `filora_get_job`: Poll an async video/animation job by `job_id` for final MP4 download URL or automatic failure refund (`auto_refunded_cents`).
+3. **Media Generation & Restoration (Confirm EUR Cost First or Use `sandbox: true`):**
+   - `filora_generate_image`: 17 Photo (1K–8K) & Vector `.SVG` models.
+   - `filora_generate_video`: 18 Text/Image-to-Video models (480p–4K, 2–30 s).
+   - `filora_restore_photo`: Archival 2K HD photo restoration & optional colorization (€0.15 flat rate).
+   - `filora_animate_photo`: Heritage photo animation with free 2K pre-restoration (from €0.69).
+
+## Recommended Model Routing (Live Verified IDs)
+
+- **Editable Vector Logos & UI Icons (`.SVG`):** `recraft-v4.1-vector` (`resolution: "vector"`, €0.10)
+- **Ultra-Budget Drafts & Variations (2K):** `muse-image-2` (€0.01) or `seedream-5.5` (€0.03)
+- **Production Hero Images & 8K Masters:** `nano-banana-3` (2K €0.04, 4K €0.08, 8K €0.15) or `gpt-image-2.6-sunburst` (4K €0.07)
+- **Fast / Budget Video B-Roll:** `muse-video-2` (720p 5s €0.15) or `gemini-omni-1.2-flash` (1080p 5s €0.25)
+- **Flagship Portrait / Cinema Video:** `kling-4.5` (1080p 5s €0.95) or `seedance-2.6` (1080p €2.05 / 4K €3.30)
+
+## Mandatory Budget & Safety Guardrails
+
+1. Always call `filora_list_models` when unsure of a model's live EUR tariff or supported resolutions.
+2. Always state the estimated EUR cost before calling a paid tool, and pass **`max_cost_cents`** plus a deterministic **`idempotency_key`** to prevent accidental overruns or duplicate charges.
+3. For dry-runs or testing without a prepaid key, pass **`sandbox: true`** (or set `FILOU_API_KEY=fk_test_filora_sandbox_000000000000000000000000`) for €0.00 end-to-end validation.
+4. Never hardcode a `fk_live_...` key in committed files; always read it from the `FILOU_API_KEY` environment variable.

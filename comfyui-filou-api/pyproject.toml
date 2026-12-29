@@ -1,15 +1,22 @@
 [project]
-name = "comfyui-filou-api"
-description = "Generate 8K images (Nano Banana 3, GPT Image 2.6 Sunburst), editable Vector .SVG files (Recraft V4.1), and 4K videos (Kling 4.5, Seedance 2.6, Gemini Omni 1.2) inside ComfyUI using one prepaid EUR key from https://filou.dev (no local 24GB GPU or subscription required)."
-version = "1.5.0"
+name = "comfyui-filou"
+description = "Official ComfyUI node pack for Filou.dev — 35 Photo (1K-8K), Editable Vector .SVG (Recraft V4.1), 2K Archival Photo Restoration & 4K Video AI models (Gemini Omni 1.2, Grok Video 1.5, Kling 4.5, Seedance 2.6, Muse Video 2) with one prepaid EUR key, quote guards & auto-refund."
+version = "2.2.0"
+readme = "README.md"
 license = { text = "MIT" }
-dependencies = ["Pillow", "numpy"]
+requires-python = ">=3.10"
+dependencies = [
+    "Pillow>=10.0.0",
+    "numpy>=1.24.0",
+]
 
 [project.urls]
-Repository = "https://github.com/archangeventure-creator/comfyui-filou-api"
+Repository = "https://github.com/archangeventure-creator/filora-ai/tree/main/comfyui-filou-api"
 Homepage = "https://filou.dev/en/"
+Documentation = "https://filou.dev/llms-full.txt"
+"Bug Tracker" = "https://github.com/archangeventure-creator/filora-ai/tree/main/comfyui-filou-api/issues"
 
 [tool.comfy]
 PublisherId = "filora-france"
-DisplayName = "Filou.dev — 35 Photo 8K, Vector SVG & 4K Video Models (Prepaid EUR)"
+DisplayName = "Filou.dev — 35 Cloud Photo 8K, Vector SVG, Restore 2K & 4K Video Nodes"
 Icon = "https://filou.dev/assets/icons/favicon.svg"

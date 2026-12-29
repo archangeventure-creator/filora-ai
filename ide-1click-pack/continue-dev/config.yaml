@@ -1,0 +1,13 @@
+name: Filou.dev Media Gateway (35 Photo/SVG/Video Models in EUR)
+version: 1.0.0
+schema: v1
+
+mcpServers:
+  - name: Filou.dev Media Gateway
+    type: streamable-http
+    url: https://filou.dev/mcp
+    connectionTimeout: 15000
+    requestOptions:
+      headers:
+        Authorization: "Bearer ${{ secrets.FILOU_API_KEY }}"
+        Accept: "application/json, text/event-stream"

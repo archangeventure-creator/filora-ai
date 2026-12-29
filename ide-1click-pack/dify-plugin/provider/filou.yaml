@@ -1,0 +1,45 @@
+identity:
+  author: filora-france
+  name: filou
+  label:
+    en_US: Filou.dev Media API
+    fr_FR: API Média Filou.dev
+  description:
+    en_US: Single prepaid EUR API key for 35 Photo 8K, Vector .SVG & Video 4K models (-18% to -64% vs public USD APIs, zero subscription, €0 Sandbox).
+    fr_FR: Une seule clé API prépayée en EUR pour 35 modèles Photo 8K, Vector .SVG & Vidéo 4K (-18 % à -64 % sous les tarifs publics USD, sans abonnement, Sandbox 0 €).
+  icon: icon.svg
+  tags:
+    - image
+    - videos
+    - design
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: Filou.dev API Key
+      fr_FR: Clé API Filou.dev
+    placeholder:
+      en_US: "fk_live_... or free €0 Sandbox: fk_test_filora_sandbox_000000000000000000000000"
+      fr_FR: "fk_live_... ou Sandbox gratuit 0 € : fk_test_filora_sandbox_000000000000000000000000"
+    help:
+      en_US: Get a prepaid EUR key (from €10, no subscription) at https://filou.dev/#activer-cle or test immediately without a card at €0 with fk_test_filora_sandbox_000000000000000000000000.
+      fr_FR: Obtenez une clé prépayée en EUR (dès 10 €, sans abonnement) sur https://filou.dev/#activer-cle ou testez gratuitement sans carte à 0 € avec fk_test_filora_sandbox_000000000000000000000000.
+    url: https://filou.dev/#activer-cle
+  base_url:
+    type: text-input
+    required: false
+    default: https://filou.dev/v1
+    label:
+      en_US: API Base URL
+      fr_FR: URL de base API
+    help:
+      en_US: Defaults to https://filou.dev/v1.
+      fr_FR: Par défaut https://filou.dev/v1.
+tools:
+  - tools/generate_image.yaml
+  - tools/generate_video.yaml
+  - tools/get_video_job.yaml
+extra:
+  python:
+    source: provider/filou.py

@@ -1,0 +1,131 @@
+{
+  "name": "restorePhoto",
+  "label": "Restore & Colorize Archival Photo (2K HD — €0.15)",
+  "description": "Restores old, damaged, blurry, or black-and-white photographs in archival 2K HD with optional historical colorization (€0.15 flat rate in production, €0.00 in Sandbox), protected by required Idempotency-Key, max_cost_cents, and expected_pricing_version. Note: synchronous restoration can approach Make's ~40 s module timeout on heavy images; a stable Idempotency-Key guarantees zero double-charge if Make retries.",
+  "type": "action",
+  "connection": "filou-api-key",
+  "communication": {
+    "url": "/api/partner-v1.php?action=restore",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json",
+      "Idempotency-Key": "{{trim(parameters.idempotency_key)}}"
+    },
+    "body": {
+      "image_url": "{{parameters.image_url}}",
+      "colorize": "{{if(parameters.colorize != null; parameters.colorize; true)}}",
+      "max_cost_cents": "{{parameters.max_cost_cents}}",
+      "expected_pricing_version": "{{parameters.expected_pricing_version}}"
+    },
+    "response": {
+      "valid": "{{body.ok = true}}",
+      "output": {
+        "ok": "{{body.ok}}",
+        "sandbox": "{{if(body.sandbox = true; true; false)}}",
+        "job_id": "{{body.job_id}}",
+        "status": "{{body.status}}",
+        "mode": "{{body.mode}}",
+        "resolution": "{{body.resolution}}",
+        "download_url": "{{body.download_url}}",
+        "expires_at": "{{body.expires_at}}",
+        "cost_cents": "{{if(body.cost_cents != null; body.cost_cents; 0)}}",
+        "cost_eur": "{{if(body.cost_cents != null; body.cost_cents / 100; 0)}}",
+        "production_cost_cents": "{{if(body.production_cost_cents != null; body.production_cost_cents; 15)}}",
+        "remaining_balance_cents": "{{body.remaining_balance_cents}}",
+        "remaining_balance_eur": "{{if(body.remaining_balance_cents != null; body.remaining_balance_cents / 100; null)}}",
+        "auto_refunded_cents": "{{if(body.auto_refunded_cents != null; body.auto_refunded_cents; 0)}}",
+        "auto_refunded_eur": "{{if(body.auto_refunded_cents != null; body.auto_refunded_cents / 100; 0)}}",
+        "notice": "{{body.notice}}",
+        "request_id": "{{body.request_id}}"
+      }
+    }
+  },
+  "expect": [
+    {
+      "name": "image_url",
+      "type": "url",
+      "label": "Source Photo HTTPS URL",
+      "required": true,
+      "help": "Publicly readable HTTPS URL of the archival or damaged photo to restore in 2K HD."
+    },
+    {
+      "name": "idempotency_key",
+      "type": "text",
+      "label": "Idempotency Key (Required — Retry Protection)",
+      "required": true,
+      "validate": {
+        "min": 6,
+        "max": 128
+      },
+      "help": "Unique deterministic key per photo so retries after a Make 40 s timeout never double-charge. Map a stable source ID such as `filou-rst-{{1.id}}-v1`."
+    },
+    {
+      "name": "colorize",
+      "type": "boolean",
+      "label": "Colorize Black & White Photos",
+      "required": false,
+      "default": true,
+      "help": "Set to `true` to restore and naturally colorize archival B&W / sepia prints; `false` to preserve monochrome tones."
+    },
+    {
+      "name": "max_cost_cents",
+      "type": "uinteger",
+      "label": "Max Cost Ceiling (EUR Cents)",
+      "required": false,
+      "default": 20,
+      "validate": {
+        "min": 1
+      },
+      "help": "Budget safety guard in EUR cents (default `20` = €0.20 around the €0.15 flat rate; minimum 1). Aborts with HTTP 409 (€0.00 debited) if exceeded."
+    },
+    {
+      "name": "expected_pricing_version",
+      "type": "uinteger",
+      "label": "Expected Pricing Version (Optional Quote Lock)",
+      "required": false,
+      "advanced": true,
+      "validate": {
+        "min": 1
+      },
+      "help": "Optional `pricing_version` integer from GET /v1/models enforced server-side against HTTP 409 tariff drift."
+    }
+  ],
+  "interface": [
+    { "name": "ok", "type": "boolean", "label": "Success" },
+    { "name": "sandbox", "type": "boolean", "label": "Sandbox Mode (€0)" },
+    { "name": "job_id", "type": "text", "label": "Restoration Job ID" },
+    { "name": "status", "type": "text", "label": "Status" },
+    { "name": "mode", "type": "text", "label": "Restoration Mode" },
+    { "name": "resolution", "type": "text", "label": "Output Resolution" },
+    { "name": "download_url", "type": "url", "label": "Restored 2K Photo URL" },
+    { "name": "expires_at", "type": "date", "label": "Download URL Expiry (UTC)" },
+    { "name": "cost_cents", "type": "uinteger", "label": "Debited Cost (EUR Cents)" },
+    { "name": "cost_eur", "type": "number", "label": "Debited Cost (EUR)" },
+    { "name": "production_cost_cents", "type": "uinteger", "label": "Production Cost (EUR Cents)" },
+    { "name": "remaining_balance_cents", "type": "uinteger", "label": "Remaining Balance (EUR Cents)" },
+    { "name": "remaining_balance_eur", "type": "number", "label": "Remaining Balance (EUR)" },
+    { "name": "auto_refunded_cents", "type": "uinteger", "label": "Auto-Refunded (EUR Cents)" },
+    { "name": "auto_refunded_eur", "type": "number", "label": "Auto-Refunded (EUR)" },
+    { "name": "notice", "type": "text", "label": "API Notice" },
+    { "name": "request_id", "type": "text", "label": "Request ID" }
+  ],
+  "samples": {
+    "ok": true,
+    "sandbox": true,
+    "job_id": "fjob_sandbox_restore_2k_demo00000001",
+    "status": "succeeded",
+    "mode": "colorize",
+    "resolution": "2K HD",
+    "download_url": "https://filora.studio/assets/images/filora-studio-preview-poster.webp",
+    "expires_at": "2027-01-27T23:27:45+00:00",
+    "cost_cents": 0,
+    "cost_eur": 0,
+    "production_cost_cents": 15,
+    "remaining_balance_cents": 2500,
+    "remaining_balance_eur": 25,
+    "auto_refunded_cents": 0,
+    "auto_refunded_eur": 0,
+    "notice": "Simulation Sandbox réussie (0 € débité). Utilisez une clé fk_live_... pour restaurer vos vraies photos en HD 2K.",
+    "request_id": "req_sample_make_restore_001"
+  }
+}

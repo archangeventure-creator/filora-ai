@@ -1,0 +1,114 @@
+{
+  "name": "checkBalance",
+  "label": "Check Prepaid EUR Balance & Capacity",
+  "description": "Reads the remaining prepaid EUR balance, Stripe 3DS auto-recharge configuration, and remaining image/video/restoration capacity (`GET /v1/balance`). Free read-only call ideal as a pre-flight check in agency batch scenarios.",
+  "type": "action",
+  "connection": "filou-api-key",
+  "communication": {
+    "url": "/v1/balance",
+    "method": "GET",
+    "response": {
+      "valid": "{{body.ok = true}}",
+      "output": {
+        "ok": "{{body.ok}}",
+        "sandbox": "{{if(body.sandbox = true; true; false)}}",
+        "account_id": "{{body.account_id}}",
+        "key_prefix": "{{body.key_prefix}}",
+        "label": "{{body.label}}",
+        "balance_cents": "{{body.balance_cents}}",
+        "balance_eur": "{{if(body.balance_eur != null; body.balance_eur; if(body.balance_cents != null; body.balance_cents / 100; null))}}",
+        "daily_spent_cents": "{{if(body.daily_spent_cents != null; body.daily_spent_cents; 0)}}",
+        "daily_spent_eur": "{{if(body.daily_spent_cents != null; body.daily_spent_cents / 100; 0)}}",
+        "daily_cap_enforced": "{{if(body.daily_cap_enforced = true; true; false)}}",
+        "is_low_balance": "{{if(body.balance_cents != null; body.balance_cents < if(parameters.low_balance_alert_cents != null; parameters.low_balance_alert_cents; 500); false)}}",
+        "auto_recharge": "{{body.auto_recharge}}",
+        "remaining_capacity": "{{body.remaining_capacity}}",
+        "notice": "{{body.notice}}",
+        "request_id": "{{body.request_id}}"
+      }
+    }
+  },
+  "expect": [
+    {
+      "name": "low_balance_alert_cents",
+      "type": "uinteger",
+      "label": "Low-Balance Alert Threshold (EUR Cents)",
+      "required": false,
+      "default": 500,
+      "validate": {
+        "min": 0
+      },
+      "help": "Sets `is_low_balance = true` when prepaid balance drops below this threshold (default `500` = €5.00), so you can trigger a Slack/Email top-up alert via a Make Router."
+    }
+  ],
+  "interface": [
+    { "name": "ok", "type": "boolean", "label": "Success" },
+    { "name": "sandbox", "type": "boolean", "label": "Sandbox Mode (€0)" },
+    { "name": "account_id", "type": "text", "label": "Account ID" },
+    { "name": "key_prefix", "type": "text", "label": "API Key Prefix" },
+    { "name": "label", "type": "text", "label": "Key Label" },
+    { "name": "balance_cents", "type": "uinteger", "label": "Balance (EUR Cents)" },
+    { "name": "balance_eur", "type": "number", "label": "Balance (EUR)" },
+    { "name": "daily_spent_cents", "type": "uinteger", "label": "Daily Spent (EUR Cents)" },
+    { "name": "daily_spent_eur", "type": "number", "label": "Daily Spent (EUR)" },
+    { "name": "daily_cap_enforced", "type": "boolean", "label": "Daily Cap Active" },
+    { "name": "is_low_balance", "type": "boolean", "label": "Is Below Alert Threshold" },
+    {
+      "name": "auto_recharge",
+      "type": "collection",
+      "label": "Stripe 3DS Auto-Recharge",
+      "spec": [
+        { "name": "enabled", "type": "boolean", "label": "Enabled" },
+        { "name": "card_linked_3ds", "type": "boolean", "label": "3DS Card Linked" },
+        { "name": "threshold_cents", "type": "uinteger", "label": "Trigger Threshold (Cents)" },
+        { "name": "amount_cents", "type": "uinteger", "label": "Top-Up Amount (Cents)" },
+        { "name": "monthly_cap_cents", "type": "uinteger", "label": "Monthly Cap (Cents)" }
+      ]
+    },
+    {
+      "name": "remaining_capacity",
+      "type": "collection",
+      "label": "Estimated Remaining Capacity",
+      "spec": [
+        { "name": "v1_images_muse_2k", "type": "uinteger", "label": "Muse Image 2 (2K)" },
+        { "name": "v1_images_nano_banana_3_2k", "type": "uinteger", "label": "Nano Banana 3 (2K)" },
+        { "name": "v1_images_sunburst_4k", "type": "uinteger", "label": "GPT Image 2.6 Sunburst (4K)" },
+        { "name": "v1_videos_omni_1080p_5s", "type": "uinteger", "label": "Gemini Omni 1.2 Flash (1080p 5s)" },
+        { "name": "v1_videos_kling_4_5_1080p_5s", "type": "uinteger", "label": "Kling 4.5 (1080p 5s)" },
+        { "name": "standalone_restorations_2k", "type": "uinteger", "label": "2K Photo Restorations" }
+      ]
+    },
+    { "name": "notice", "type": "text", "label": "API Notice" },
+    { "name": "request_id", "type": "text", "label": "Request ID" }
+  ],
+  "samples": {
+    "ok": true,
+    "sandbox": true,
+    "account_id": "facct_sandbox_demo",
+    "key_prefix": "fk_test_filora…0000",
+    "label": "Filora Free Developer Sandbox (0 €)",
+    "balance_cents": 2500,
+    "balance_eur": 25,
+    "daily_spent_cents": 0,
+    "daily_spent_eur": 0,
+    "daily_cap_enforced": false,
+    "is_low_balance": false,
+    "auto_recharge": {
+      "enabled": false,
+      "card_linked_3ds": false,
+      "threshold_cents": 500,
+      "amount_cents": 2500,
+      "monthly_cap_cents": 15000
+    },
+    "remaining_capacity": {
+      "v1_images_muse_2k": 2500,
+      "v1_images_nano_banana_3_2k": 625,
+      "v1_images_sunburst_4k": 357,
+      "v1_videos_omni_1080p_5s": 100,
+      "v1_videos_kling_4_5_1080p_5s": 26,
+      "standalone_restorations_2k": 166
+    },
+    "notice": "Mode Sandbox gratuit (0 €) actif. Passez une clé fk_live_... pour lancer de vraies générations sur les 35 modèles.",
+    "request_id": "req_sample_make_balance_001"
+  }
+}

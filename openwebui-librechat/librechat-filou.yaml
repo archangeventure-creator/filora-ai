@@ -1,0 +1,73 @@
+# SPDX-License-Identifier: MIT
+# ==============================================================================
+# LibreChat Configuration Snippet — Filou.dev Remote MCP Server (v1.5.1, 9 Tools)
+# Paste into your `librechat.yaml` (LibreChat >= 0.7.8 with Streamable HTTP MCP).
+#
+# Live 9 MCP Tools on https://filou.dev/mcp (MCP Server v1.5.1):
+#   1. filora_catalog        (€0, no key)  — Ecosystem & live pricing summary
+#   2. filora_list_models    (€0, no key)  — All 35 Photo/SVG/Video models + EUR rates
+#   3. filora_estimate       (€0, no key)  — Memory film & self-service EUR quote
+#   4. filora_balance        (€0)          — Remaining prepaid EUR balance & capacity
+#   5. filora_restore_photo  (€0.15)       — 2K HD archival photo restore & colorize
+#   6. filora_animate_photo  (€0.69-€1.49) — Guided animation + free 2K pre-restore
+#   7. filora_generate_image (€0.01-€0.15) — 17 Photo (1K-8K) & Vector .SVG models
+#   8. filora_generate_video (€0.15-€3.30) — 18 Video engines (480p-4K, 2-30s)
+#   9. filora_get_job        (€0)          — Poll async video/animation job & MP4 URL
+#
+# Public non-secret €0 Sandbox key: fk_test_filora_sandbox_000000000000000000000000
+# Live Prepaid EUR keys (zero subscription): https://filou.dev/en/
+# Bonus packs (v242): WELCOME_DESKTOP (€10 -> €13) · PILOTE50 (€50 -> €60)
+#   https://filou.dev/partenaires/
+#
+# NOTE: Do NOT register https://filou.dev/v1 under LibreChat `endpoints.custom`
+# for chat models — Filou /v1 is a media-only gateway (Photo/SVG/Video) without
+# `/v1/chat/completions`. Use the Remote MCP server below with any chat LLM.
+# ==============================================================================
+
+version: 1.2.8
+cache: true
+
+# ------------------------------------------------------------------------------
+# BLOCK A (ACTIVE — RECOMMENDED FOR MULTI-USER LIBRECHAT):
+# Per-user API key via `customUserVars` so each user controls their own prepaid
+# EUR balance and billing audit trail (no shared workspace key).
+# ------------------------------------------------------------------------------
+mcpServers:
+  filou:
+    type: streamable-http
+    url: https://filou.dev/mcp
+    startup: false
+    timeout: 120000
+    initTimeout: 15000
+    customUserVars:
+      FILOU_API_KEY:
+        title: "Filou.dev Prepaid API Key (or €0 Sandbox)"
+        description: "Paste your live prepaid key from https://filou.dev/en/ (or fk_test_filora_sandbox_000000000000000000000000 for €0 testing)."
+    headers:
+      Authorization: "Bearer {{FILOU_API_KEY}}"
+      Accept: "application/json, text/event-stream"
+      User-Agent: "LibreChat-Filou/1.6.0"
+    serverInstructions: >
+      Use Filou.dev MCP tools for 1K-8K image generation (nano-banana-3, gpt-image-2.6-sunburst,
+      muse-image-2), editable Vector .SVG logos (recraft-v4.1-vector at €0.10), 2K archival photo
+      restoration (filora_restore_photo at €0.15), guided photo animation (filora_animate_photo),
+      and 480p-4K video generation (muse-video-2 €0.15/5s, gemini-omni-1.2-flash €0.25/5s,
+      grok-imagine-video-1.5 €0.45 720p / €0.80 1080p, kling-4.5 €0.95/5s, seedance-2.6
+      €2.05 1080p / €3.30 4K). Always check live EUR pricing with filora_list_models or pass
+      max_cost_cents before billable calls.
+
+# ------------------------------------------------------------------------------
+# BLOCK B (OPTIONAL — SINGLE-USER / SHARED SERVER KEY):
+# Comment out Block A above and uncomment Block B below if you run a private
+# single-user LibreChat instance and want a single `.env` `FILOU_API_KEY`.
+# ------------------------------------------------------------------------------
+# mcpServers:
+#   filou:
+#     type: streamable-http
+#     url: https://filou.dev/mcp
+#     timeout: 120000
+#     initTimeout: 15000
+#     headers:
+#       Authorization: "Bearer ${FILOU_API_KEY}"
+#       Accept: "application/json, text/event-stream"
+#       User-Agent: "LibreChat-Filou/1.6.0"

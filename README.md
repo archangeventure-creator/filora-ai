@@ -1,4 +1,4 @@
-# filou.dev × Filora AI (`v1.5.1`) — 35-Model Photo 8K, Vector `.SVG` & 4K Video `/v1` Gateway + Official MCP, n8n, SDK & CLI
+# filou.dev × Filora AI (`v1.6.0`) — 35-Model Photo 8K, Vector `.SVG` & 4K Video `/v1` Gateway + Official MCP, n8n, SDK & CLI
 
 [![mcptry](https://mcptry.com/badge/io.github.archangeventure-creator/filora)](https://mcptry.com/servers/io.github.archangeventure-creator/filora)
 [![English Developer Hub](https://img.shields.io/badge/Portal-filou.dev%2Fen%2F-10382c?style=flat-square)](https://filou.dev/en/)
@@ -31,19 +31,27 @@ npx -y filou-cli doctor
 | **`filou-cli`** | npm | `npx -y filou-cli mcp-config` | 1-click MCP config for Claude / Cursor / Windsurf / VS Code + `filou doctor` + `filou generate` |
 | **`filora-studio-mcp`** | npm | `npx -y filora-studio-mcp` | Official stdio & Remote Streamable HTTP MCP bridge (`v1.5.0`) |
 | **Remote HTTP MCP** | Live | `https://filou.dev/mcp` | Zero local install · 9 tools · Official MCP Registry + Glama verified · AI Catalog `/.well-known/ai-catalog.json` |
-| **ComfyUI Custom Nodes** | GitHub | [`comfyui-filou-api/`](./comfyui-filou-api) | Run Nano Banana 3 (8K), Recraft `.SVG`, Kling 4.5 & Seedance 2.6 (4K) in ComfyUI without a 24 GB GPU |
+| **Filora Studio Desktop (`v1.2.0`)** | GitHub Release | [`desktop-v1.2.0`](https://github.com/archangeventure-creator/filora-ai/releases/tag/desktop-v1.2.0) · [filou.dev/desktop](https://filou.dev/desktop/) | Free Windows x64 portable 4K NLE (0 € local export, FFmpeg 9.0.2 bundled) + pay-per-use AI (`WELCOME_DESKTOP` €10→€13) |
+| **Filora Web Studio Pro** | Live Web | [`https://filora.studio/pro/`](https://filora.studio/pro/) | Browser 4-track video editor (0 € local export, 5 LUTs) connected live to 35 EUR models |
+| **€0 Playground & ROI Calculator** | Live Web | [`https://filou.dev/playground/`](https://filou.dev/playground/) | Live €0 Sandbox tester for all 35 models + EUR ROI calculator vs fal.ai / Replicate |
+| **ComfyUI Custom Nodes (`v2.2.0`)** | GitHub | [`comfyui-filou-api/`](./comfyui-filou-api) | 5 hardened nodes (zero key leak in PNG metadata, 24/24 tests) for 8K photo, `.SVG` & 4K video |
+| **n8n Templates Pack (`v2.0.0`)** | GitHub | [`n8n/templates-2027/`](./n8n/templates-2027) | 5 one-click €0 Sandbox workflows + 5 Creator Hub Header Auth templates (0 `$env`, bounded polling) |
+| **Open WebUI & LibreChat (`v1.6.0`)** | GitHub | [`openwebui-librechat/`](./openwebui-librechat) | Native Open WebUI tool + LibreChat 9-tool MCP YAML (`12/12` tests) |
+| **Make.com Custom App** | GitHub | [`make-com-custom-app/`](./make-com-custom-app) | Strict Make IML schemas, 3 RPCs, deterministic idempotency (`121/121` checks) |
+| **9 IDE & Agent 1-Click Pack** | GitHub | [`ide-1click-pack/`](./ide-1click-pack) | Cursor, Claude Code, Windsurf, Cline, Roo Code, VS Code, Gemini CLI, Continue, Dify 1.x plugin, Raycast (`83/83` checks) |
 
 ## Two Complementary Offers on One Prepaid Key (`fk_live_...` from €10, No Subscription)
 
 - **Free €0 Developer Sandbox (No Credit Card Required):** `fk_test_filora_sandbox_000000000000000000000000`
 - **Offer A — Direct 35-Model `/v1` Gateway (`https://api.filou.dev/v1` & `https://filou.dev/v1`, OpenAI SDK compatible, real-time ECB FX & FinOps `pricing_version`):**
   - **17 Photo & Vector `.SVG` Models (`POST /v1/images/generations` & `/edits`, `filora_generate_image`, 1K → 8K, from `€0.01`):** `muse-image-2` (€0.01 2K), `seedream-5.0-flash` (€0.02), `seedream-5.5` (€0.03 4K), `nano-banana-3` (€0.04 2K / €0.08 4K / €0.15 native 8K, up to 14 refs), `nano-banana-pro` (4K), `gpt-image-2.6-sunburst` (€0.04 2K / €0.07 4K), `gpt-image-2.6-flare`, `grok-imagine-image-2.0`, `kling-image-4.0`, `recraft-v4.1-vector` (native editable `.SVG`, €0.10), etc.
-  - **18 Video Engines (`POST /v1/videos/generations`, `filora_generate_video`, Text-to-Video & Image-to-Video, 480p → 4K, 3–30s, First/Last Frame & Native Audio, from `€0.15` / 5s):** `muse-video-2` (€0.15 / 5s), `gemini-omni-1.2-flash` (€0.25 / 5s 1080p, €0.55 4K), `omni-fast` (€0.25 flat 10s), `grok-imagine-video-1.5` (€0.45 / 5s 1080p), `magi-2`, `kling-4.0-flash`, `kling-4.0` (up to 4K), `kling-4.5` (€0.95 / 5s 1080p), `kling-4.5-multi`, `seedance-2.6-flash`, `seedance-2.6` (720p/1080p/4K), `pixverse-v7`, `happywan` & `happywan-prime` (Wan 4 4K), `wan-3.0` & `wan-3.0-prime`, `minimax-h3` & `minimax-h3-max`.
+  - **18 Video Engines (`POST /v1/videos/generations`, `filora_generate_video`, Text-to-Video & Image-to-Video, 480p → 4K, 3–30s, First/Last Frame & Native Audio, from `€0.15` / 5s):** `muse-video-2` (€0.15 / 5s), `gemini-omni-1.2-flash` (€0.25 / 5s 1080p, €0.55 4K), `omni-fast` (€0.25 flat 10s), `grok-imagine-video-1.5` (€0.45 / 5s 720p · €0.80 / 5s 1080p), `magi-2`, `kling-4.0-flash`, `kling-4.0` (up to 4K), `kling-4.5` (€0.95 / 5s 1080p), `kling-4.5-multi`, `seedance-2.6-flash`, `seedance-2.6` (720p/1080p/4K), `pixverse-v7`, `happywan` & `happywan-prime` (Wan 4 4K), `wan-3.0` & `wan-3.0-prime`, `minimax-h3` & `minimax-h3-max`.
 - **Offer B — Enriched Filora Studio Tools & 9-Tool MCP Server (`https://filou.dev/mcp`):**
   - Free discovery & exact estimator (`filora_catalog`, `filora_list_models`, `filora_estimate` — `€0`, no key needed).
   - Archival 2K HD photo restoration & natural B&W colorization (`filora_restore_photo` — `€0.15`).
   - Guided memory animation with **free €0 2K HD pre-restoration** & multi-engine failover (`filora_animate_photo` — from `€0.69`).
   - Automatic instant recredit on failed jobs + `max_cost_cents` & `expected_pricing_version` pre-debit spend guards + optional 3D Secure auto-recharge on [filou.dev](https://filou.dev/#activer-cle).
+  - **Agency Sub-Keys (`fk_sub_...`), Affiliate Rev-Share (15–20% EUR) & Zero-Subscription Prepaid Packs (`v242.1`)**: [`https://filou.dev/partenaires/`](https://filou.dev/partenaires/) (`WELCOME_DESKTOP` €10→€13 · `PILOTE50` €50→€60 · `TEAM200` €200→€225 · `ENTERPRISE500` €500→€575).
 
 ---
 

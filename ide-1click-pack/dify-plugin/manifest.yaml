@@ -1,0 +1,32 @@
+version: 1.1.0
+type: plugin
+author: filora-france
+name: filou
+repo: https://github.com/archangeventure-creator/filora-ai
+label:
+  en_US: Filou.dev (35 Photo, SVG & Video Models in EUR)
+  fr_FR: Filou.dev (35 Modèles Photo, SVG & Vidéo en EUR)
+description:
+  en_US: Prepaid EUR media gateway giving Dify agents access to 35 Photo (1K–8K), native Vector .SVG (Recraft V4.1), and Video (480p–4K) models from €0.01 with Idempotency-Key, max_cost_cents budget ceiling, async job polling, automatic failure refunds, and a free €0 Sandbox.
+  fr_FR: Passerelle média française prépayée en EUR donnant aux agents Dify accès à 35 modèles Photo (1K–8K), Vector .SVG natif (Recraft V4.1) et Vidéo (480p–4K) dès 0,01 € avec Idempotency-Key, plafond max_cost_cents, suivi asynchrone, remboursement auto et Sandbox gratuit 0 €.
+icon: icon.svg
+resource:
+  memory: 268435456
+  permission:
+    tool:
+      enabled: true
+plugins:
+  tools:
+    - provider/filou.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+created_at: "2026-12-29T00:00:00Z"
+privacy: PRIVACY.md
+verified: false

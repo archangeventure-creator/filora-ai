@@ -1,0 +1,20 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "filou-api-key",
+      "description": "Filou.dev API Key (fk_live_... prepaid EUR key, or free €0 Sandbox: fk_test_filora_sandbox_000000000000000000000000)",
+      "password": true
+    }
+  ],
+  "servers": {
+    "filou": {
+      "type": "http",
+      "url": "https://filou.dev/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:filou-api-key}",
+        "Accept": "application/json, text/event-stream"
+      }
+    }
+  }
+}

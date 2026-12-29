@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "filou": {
+      "type": "http",
+      "url": "https://filou.dev/mcp",
+      "headers": {
+        "Authorization": "Bearer ${FILOU_API_KEY}",
+        "Accept": "application/json, text/event-stream"
+      }
+    }
+  }
+}

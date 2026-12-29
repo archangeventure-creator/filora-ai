@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "filou": {
+      "httpUrl": "https://filou.dev/mcp",
+      "headers": {
+        "Authorization": "Bearer $FILOU_API_KEY",
+        "Accept": "application/json, text/event-stream"
+      },
+      "timeout": 120000,
+      "trust": false,
+      "description": "Filou.dev — 35 Photo (1K–8K), Vector .SVG & Video (480p–4K) AI models in prepaid EUR with €0 Sandbox"
+    }
+  }
+}
