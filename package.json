@@ -1,6 +1,6 @@
 {
   "name": "filora-studio-mcp",
-  "version": "1.5.0",
+  "version": "2.0.0",
   "mcpName": "fr.filora/studio-mcp",
   "description": "Official Filora France & filou.dev MCP Server, 35-Model Photo/SVG & 4K Video /v1 AI Gateway, Gemini CLI Extension & Agent Skill — 17 Photo/SVG models from 0.01 EUR, 18 Video engines 480p-4K from 0.15 EUR (Kling 4.5, Seedance 2.6, Nano Banana 3 8K, Sunburst 4K, Omni 1.2, PixVerse V7), 2K photo restoration & 4K memory-film estimator.",
   "type": "module",

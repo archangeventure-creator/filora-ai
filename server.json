@@ -3,7 +3,7 @@
   "name": "io.github.archangeventure-creator/filora",
   "title": "Filora & filou.dev — 35 Photo 8K, Vector SVG & 4K Video Models (/v1 & MCP)",
   "description": "35 Photo, SVG & 4K Video AI models (/v1 from €0.01) + 2K photo restoration & memory-film tools.",
-  "version": "1.5.0",
+  "version": "2.0.0",
   "websiteUrl": "https://filou.dev/en/",
   "icons": [
     {
@@ -25,19 +25,7 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Optional for free discovery/advisory tools. Required for generation: Bearer fk_live_... (or free sandbox key)",
-          "isRequired": false,
-          "isSecret": true
-        }
-      ]
-    },
-    {
-      "type": "streamable-http",
-      "url": "https://filora.fr/mcp",
-      "headers": [
-        {
-          "name": "Authorization",
-          "description": "Mirror endpoint on filora.fr (same fk_live_... prepaid key)",
+          "description": "Optional for free discovery/advisory tools. Required for generation: Bearer fk_live_... (from €5 prepaid, or free €0 sandbox key)",
           "isRequired": false,
           "isSecret": true
         }

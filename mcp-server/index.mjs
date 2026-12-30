@@ -1,21 +1,20 @@
 #!/usr/bin/env node
 /**
- * filora-studio-mcp (v1.5.0) — Official Filora France & filou.dev MCP Server (stdio JSON-RPC 2.0)
+ * filora-studio-mcp (v2.0.0) — Official Filora France & filou.dev MCP Server (stdio JSON-RPC 2.0)
  * Zero external runtime dependencies (runs directly on Node.js >= 18).
- * Remote Streamable HTTP alternative (zero Node.js required): https://filou.dev/mcp (mirror: https://filora.fr/mcp)
+ * Remote Streamable HTTP alternative (zero Node.js required): https://filou.dev/mcp
  */
 
 import crypto from 'node:crypto';
 import readline from 'node:readline';
 
 const PRIMARY_API_BASE = 'https://filou.dev/api/partner-v1.php';
-const FALLBACK_API_BASE = 'https://filora.fr/api/partner-v1.php';
 const SANDBOX_KEY = 'fk_test_filora_sandbox_000000000000000000000000';
 
 const SERVER_INFO = {
   name: 'filora-studio-mcp',
   title: 'Filora AI & filou.dev — 35 Photo, SVG & 4K Video Models + 2K Photo Restoration',
-  version: '1.5.0',
+  version: '2.0.0',
 };
 const SUPPORTED_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05'];
 
@@ -29,15 +28,11 @@ if (process.argv.includes('--help') || process.argv.includes('-h')) {
     `Usage: FILORA_API_KEY=fk_live_... npx -y filora-studio-mcp\n` +
     `Free €0 Sandbox Key: ${SANDBOX_KEY}\n` +
     `Remote HTTP MCP (no Node.js needed): https://filou.dev/mcp\n` +
-    `Docs, 35-Model /v1 Gateway & Prepaid Keys (from 10 EUR): https://filou.dev/\n`
+    `Docs, 35-Model /v1 Gateway & Prepaid Keys (from 5 EUR): https://filou.dev/\n`
   );
   process.exit(0);
 }
 
-const API_KEY_PROP = {
-  type: 'string',
-  description: `Optional prepaid Filora API key (fk_live_... or free €0 sandbox key ${SANDBOX_KEY}) if FILORA_API_KEY environment variable is not set.`,
-};
 const SANDBOX_PROP = {
   type: 'boolean',
   description: 'Optional: set true to run a free 0 EUR developer sandbox dry-run returning realistic sample URLs without debiting credits.',
@@ -67,7 +62,7 @@ const TOOLS = [
   {
     name: 'filora_estimate',
     title: 'Simulateur & Devis Exact Film Souvenir Filora',
-    description: 'Recommend the best Filora offer (Monteur Pro 4K human editor vs Filora Studio self-service) and compute the exact EUR TTC total for a family film project. Free, no API key required.',
+    description: 'Recommend the best Filora offer (Monteur Pro 4K human editor vs Filora Studio self-service) and compute the exact EUR net total (VAT not applicable, art. 293 B CGI) for a family film project. Free, no API key required.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -87,7 +82,7 @@ const TOOLS = [
     name: 'filora_balance',
     title: 'Solde & Recharge Auto Clé Prépayée Filora',
     description: 'Check remaining prepaid EUR balance, 3DS auto-recharge status, model capacity, and recent ledger entries on FILORA_API_KEY (fk_live_...).',
-    inputSchema: { type: 'object', properties: { api_key: API_KEY_PROP }, additionalProperties: false },
+    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   {
@@ -101,12 +96,11 @@ const TOOLS = [
         colorize: { type: 'boolean', description: 'true to colorize B&W/sepia naturally, false to preserve existing colors' },
         sandbox: SANDBOX_PROP,
         idempotency_key: { type: 'string', description: 'Optional unique token to prevent duplicate debit' },
-        api_key: API_KEY_PROP,
       },
       required: ['image_url'],
       additionalProperties: false,
     },
-    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true },
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
   },
   {
     name: 'filora_generate_image',
@@ -123,12 +117,11 @@ const TOOLS = [
         image_urls: { type: 'array', items: { type: 'string' }, description: 'Optional array of HTTPS reference image URLs for multi-image fusion/editing' },
         sandbox: SANDBOX_PROP,
         idempotency_key: { type: 'string' },
-        api_key: API_KEY_PROP,
       },
       required: ['prompt'],
       additionalProperties: false,
     },
-    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true },
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
   },
   {
     name: 'filora_animate_photo',
@@ -146,12 +139,11 @@ const TOOLS = [
         pre_restore: { type: 'boolean', description: 'true to run free 2K HD restoration/colorization (0 EUR) before animating' },
         sandbox: SANDBOX_PROP,
         idempotency_key: { type: 'string' },
-        api_key: API_KEY_PROP,
       },
       required: ['image_url'],
       additionalProperties: false,
     },
-    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true },
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
   },
   {
     name: 'filora_generate_video',
@@ -171,12 +163,11 @@ const TOOLS = [
         image_urls: { type: 'array', items: { type: 'string' }, description: 'Optional multi-reference character/object image URLs (up to 10)' },
         sandbox: SANDBOX_PROP,
         idempotency_key: { type: 'string' },
-        api_key: API_KEY_PROP,
       },
       required: ['prompt'],
       additionalProperties: false,
     },
-    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true },
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
   },
   {
     name: 'filora_get_job',
@@ -186,7 +177,6 @@ const TOOLS = [
       type: 'object',
       properties: {
         job_id: { type: 'string', description: 'Job ID (fjob_...) returned by filora_animate_photo or filora_generate_video' },
-        api_key: API_KEY_PROP,
       },
       required: ['job_id'],
       additionalProperties: false,
@@ -195,18 +185,18 @@ const TOOLS = [
   },
 ];
 
-async function callFiloraApi(action, { method = 'GET', query = '', body = null, requireKey = false, overrideKey = '' } = {}) {
+async function callFiloraApi(action, { method = 'GET', query = '', body = null, requireKey = false } = {}) {
   const isSandbox = Boolean(body && body.sandbox === true);
-  let apiKey = (overrideKey || process.env.FILORA_API_KEY || '').trim();
+  let apiKey = (process.env.FILOU_API_KEY || process.env.FILORA_API_KEY || '').trim();
   if (!apiKey && isSandbox) {
     apiKey = SANDBOX_KEY;
   }
   if (requireKey && !apiKey) {
-    throw new Error(`FILORA_API_KEY is not set. Get an instant fk_live_... key from 10 EUR at https://filou.dev/ (or pass sandbox: true / ${SANDBOX_KEY} to test for 0 EUR).`);
+    throw new Error(`FILORA_API_KEY is not set. Get an instant fk_live_... key from 5 EUR at https://filou.dev/ (or pass sandbox: true / ${SANDBOX_KEY} to test for 0 EUR).`);
   }
   const headers = {
     Accept: 'application/json',
-    'User-Agent': 'Mozilla/5.0 (compatible; FiloraStudioMCP/1.5.0; +https://filou.dev)',
+    'User-Agent': 'Mozilla/5.0 (compatible; FiloraStudioMCP/2.0.0; +https://filou.dev)',
   };
   if (apiKey) headers.Authorization = `Bearer ${apiKey}`;
   let reqBody = body;
@@ -221,7 +211,7 @@ async function callFiloraApi(action, { method = 'GET', query = '', body = null, 
     }
   }
 
-  for (const base of [PRIMARY_API_BASE, FALLBACK_API_BASE]) {
+  for (const base of [PRIMARY_API_BASE]) {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 90000);
     try {
@@ -237,8 +227,7 @@ async function callFiloraApi(action, { method = 'GET', query = '', body = null, 
       try {
         parsed = JSON.parse(text);
       } catch {
-        if (base === PRIMARY_API_BASE) continue;
-        throw new Error(`Unexpected non-JSON response (HTTP ${res.status})`);
+                throw new Error(`Unexpected non-JSON response (HTTP ${res.status})`);
       }
       if (!res.ok || parsed.ok === false) {
         const code = parsed.code ? `[${parsed.code}] ` : '';
@@ -246,9 +235,6 @@ async function callFiloraApi(action, { method = 'GET', query = '', body = null, 
       }
       return parsed;
     } catch (err) {
-      if (base === PRIMARY_API_BASE && (err.name === 'AbortError' || /fetch|network|ENOTFOUND/i.test(String(err.message)))) {
-        continue;
-      }
       throw err;
     } finally {
       clearTimeout(timer);
@@ -258,8 +244,9 @@ async function callFiloraApi(action, { method = 'GET', query = '', body = null, 
 
 async function handleToolCall(name, rawArgs = {}) {
   const args = { ...rawArgs };
-  const overrideKey = typeof args.api_key === 'string' ? args.api_key.trim() : '';
-  delete args.api_key;
+  if (Object.prototype.hasOwnProperty.call(rawArgs || {}, 'api_key')) {
+    throw new Error('Passing api_key as a tool argument was removed in v2.0.0 to prevent secret leakage into LLM logs. Configure FILOU_API_KEY or FILORA_API_KEY in your environment instead.');
+  }
 
   switch (name) {
     case 'filora_catalog':
@@ -271,17 +258,17 @@ async function handleToolCall(name, rawArgs = {}) {
     case 'filora_estimate':
       return await callFiloraApi('estimate', { method: 'POST', body: args });
     case 'filora_balance':
-      return await callFiloraApi('balance', { requireKey: true, overrideKey });
+      return await callFiloraApi('balance', { requireKey: true });
     case 'filora_restore_photo':
-      return await callFiloraApi('restore', { method: 'POST', body: args, requireKey: true, overrideKey });
+      return await callFiloraApi('restore', { method: 'POST', body: args, requireKey: true });
     case 'filora_generate_image':
-      return await callFiloraApi('v1_images_generations', { method: 'POST', body: args, requireKey: true, overrideKey });
+      return await callFiloraApi('v1_images_generations', { method: 'POST', body: args, requireKey: true });
     case 'filora_animate_photo':
-      return await callFiloraApi('animate', { method: 'POST', body: args, requireKey: true, overrideKey });
+      return await callFiloraApi('animate', { method: 'POST', body: args, requireKey: true });
     case 'filora_generate_video':
-      return await callFiloraApi('v1_videos_generations', { method: 'POST', body: args, requireKey: true, overrideKey });
+      return await callFiloraApi('v1_videos_generations', { method: 'POST', body: args, requireKey: true });
     case 'filora_get_job':
-      return await callFiloraApi('job', { query: `id=${encodeURIComponent(String(args.job_id || ''))}`, requireKey: true, overrideKey });
+      return await callFiloraApi('job', { query: `id=${encodeURIComponent(String(args.job_id || ''))}`, requireKey: true });
     default:
       throw new Error(`Unknown tool: ${name}`);
   }

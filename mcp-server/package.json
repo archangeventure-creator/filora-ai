@@ -1,6 +1,6 @@
 {
   "name": "filora-studio-mcp",
-  "version": "1.5.0",
+  "version": "2.0.0",
   "mcpName": "fr.filora/studio-mcp",
   "description": "Official Filora France & filou.dev MCP Server & 35-Model Photo/SVG & 4K Video AI Gateway (17 Photo/SVG models from 0.01 EUR, 18 Video engines from 0.15 EUR, 2K photo restoration & 4K memory-film estimator).",
   "type": "module",

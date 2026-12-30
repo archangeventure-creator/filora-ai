@@ -1,4 +1,4 @@
-# filou.dev × Filora AI (`v1.6.0`) — 35-Model Photo 8K, Vector `.SVG` & 4K Video `/v1` Gateway + Official MCP, n8n, SDK & CLI
+# filou.dev × Filora AI (`v2.0.0`) — 35-Model Photo 8K, Vector `.SVG` & 4K Video `/v1` Gateway + Official MCP, n8n, SDK & CLI
 
 [![mcptry](https://mcptry.com/badge/io.github.archangeventure-creator/filora)](https://mcptry.com/servers/io.github.archangeventure-creator/filora)
 [![English Developer Hub](https://img.shields.io/badge/Portal-filou.dev%2Fen%2F-10382c?style=flat-square)](https://filou.dev/en/)
@@ -11,6 +11,9 @@
 Official multi-platform AI visual gateway & Model Context Protocol (MCP) suite by **Filora France** ([filou.dev](https://filou.dev/) API & MCP Portal · [filora.fr](https://filora.fr/) Monteur Pro 4K · [filora.studio](https://filora.studio/) 6-Language Self-Service Photo Animation · [Google Play Android App](https://play.google.com/store/apps/details?id=fr.filora.studio) — hosted in France on OVHcloud behind Cloudflare Global Edge 300+ PoPs, SIREN `804 182 855`, featured in [*Ouest-France*](https://www.ouest-france.fr/normandie/bieville-beuville-14112/jai-mesure-limpact-et-lemotion-que-ca-a-suscite-au-nord-de-caen-il-transforme-vos-vieilles-photos-et-en-fait-un-film-52473216-fd23-11f1-9174-017bc1fb2c8f)).
 
 > **Disambiguation:** **Filora** (`filou.dev`, `filora.fr` & `filora.studio`, French SIREN `804 182 855` verified on [data.gouv.fr](https://annuaire-entreprises.data.gouv.fr/etablissement/80418285500069), registered office 99 avenue Achille Peretti, 92200 Neuilly-sur-Seine) is an independent French memory-film workshop and visual AI gateway, completely distinct from *Wondershare Filmora* software and *Filorga* cosmetics.
+
+
+> **Breaking Security & Official MCP Registry Release (`v2.0.0` — 2026-12-30):** `api_key` is no longer accepted as an MCP tool argument (eliminating secret leakage into LLM chat logs; configure `FILOU_API_KEY` or `FILORA_API_KEY` via environment variables only), paid generation tools now declare `idempotentHint: false`, `filou.dev/mcp` is the sole canonical Remote MCP endpoint, and `.github/workflows/publish-mcp.yml` pins `actions/checkout@v7.0.1` (SHA) + `mcp-publisher v1.8.59`.
 
 ## Official Packages & Instant 15-Second Test (`€0` Sandbox)
 
