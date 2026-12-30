@@ -1,6 +1,7 @@
 # filou.dev × Filora AI (`v2.0.0`) — 35-Model Photo 8K, Vector `.SVG` & 4K Video `/v1` Gateway + Official MCP, n8n, SDK & CLI
 
 [![mcptry](https://mcptry.com/badge/io.github.archangeventure-creator/filora)](https://mcptry.com/servers/io.github.archangeventure-creator/filora)
+[![Glama MCP server](https://glama.ai/mcp/servers/archangeventure-creator/filora-ai/badges/score.svg)](https://glama.ai/mcp/servers/@archangeventure-creator/filora-ai)
 [![English Developer Hub](https://img.shields.io/badge/Portal-filou.dev%2Fen%2F-10382c?style=flat-square)](https://filou.dev/en/)
 [![npm n8n-nodes-filou](https://img.shields.io/npm/v/n8n-nodes-filou?label=n8n-nodes-filou&color=0e3126&style=flat-square)](https://www.npmjs.com/package/n8n-nodes-filou)
 [![npm filou-sdk](https://img.shields.io/npm/v/filou-sdk?label=filou-sdk&color=154536&style=flat-square)](https://www.npmjs.com/package/filou-sdk)
